@@ -1,26 +1,27 @@
 
 const G = {
   B: null, t: 0, gold: 0, lives: 20, maxLives: 20, wave: 0, slain: 0, level: 0, run: 1,
-  towers: [], mons: [], men: [], arrows: [], shells: [], stuck: [], hbars: [], orbs: [], zones: [], phase: 'play',
+  towers: [], mons: [], men: [], arrows: [], shells: [], stuck: [], hbars: [], orbs: [], zones: [], dnums: [], phase: 'play',
 };
 const TOWER = {
-  archer: { name: '弓箭塔', short: '弓箭', icon: 'archer', cost: [70, 90, 140], range: [6.2, 6.8, 7.4], dmg: [9, 11, 14], rate: [.85, .78, .7], n: [1, 2, 3], air: true, ground: true, light: [80, 105, 140], desc: ['发射快速燃烧的箭矢。', '可以命中飞行单位。'] },
-  bombard: { name: '投石炮', short: '投石炮', icon: 'bombard', cost: [120, 130, 190], range: [7.4, 8.0, 8.6], minRange: 2.3, dmg: [36, 60, 98], splash: [1.55, 1.8, 2.1], rate: [2.9, 2.7, 2.5], air: false, ground: true, light: [50, 62, 80], desc: ['缓慢飞行后爆炸的炮弹。', '只能攻击地面目标。'] },
-  spire: { name: '雷暴尖塔', short: '尖塔', icon: 'spire', cost: [110, 120, 180], range: [5.5, 6.0, 6.5], dmg: [17, 25, 35], jumps: [3, 4, 6], rate: [2.3, 2.1, 1.9], slow: [.36, .42, .48], slowT: [1.3, 1.5, 1.7], air: true, ground: true, light: [16, 20, 26], desc: ['连锁闪电，可减速。', '可以命中飞行单位。'] },
-  guard: { name: '守卫哨所', short: '守卫', icon: 'guard', cost: [80, 90, 150], range: [3.4, 3.7, 4.0], n: [2, 3, 3], hp: [62, 90, 135], dmg: [7, 10, 15], rate: [7, 6, 5], air: false, ground: true, light: [55, 70, 90], desc: ['阻挡敌人的步兵，', '在路上与敌人对决。'] },
+  archer: { name: '弓箭塔', short: '弓箭', icon: 'archer', cost: [70, 90, 140, 480], range: [6.2, 6.8, 7.4, 8.0], dmg: [9, 11, 14, 22], rate: [.85, .78, .7, .6], n: [1, 2, 3, 3], air: true, ground: true, light: [80, 105, 140, 170], desc: ['发射快速燃烧的箭矢。', '可以命中飞行单位。'] },
+  bombard: { name: '投石炮', short: '投石炮', icon: 'bombard', cost: [120, 130, 190, 620], range: [7.4, 8.0, 8.6, 9.2], minRange: 2.3, dmg: [36, 60, 98, 165], splash: [1.55, 1.8, 2.1, 2.45], rate: [2.9, 2.7, 2.5, 2.3], air: false, ground: true, light: [50, 62, 80, 98], desc: ['缓慢飞行后爆炸的炮弹。', '只能攻击地面目标。'] },
+  spire: { name: '雷暴尖塔', short: '尖塔', icon: 'spire', cost: [110, 120, 180, 600], range: [5.5, 6.0, 6.5, 7.0], dmg: [17, 25, 35, 56], jumps: [3, 4, 6, 8], rate: [2.3, 2.1, 1.9, 1.7], slow: [.36, .42, .48, .54], slowT: [1.3, 1.5, 1.7, 1.9], air: true, ground: true, light: [16, 20, 26, 33], desc: ['连锁闪电，可减速。', '可以命中飞行单位。'] },
+  guard: { name: '守卫哨所', short: '守卫', icon: 'guard', cost: [80, 90, 150, 500], range: [3.4, 3.7, 4.0, 4.3], n: [2, 3, 3, 3], hp: [62, 90, 135, 220], dmg: [7, 10, 15, 25], rate: [7, 6, 5, 4], air: false, ground: true, light: [55, 70, 90, 112], desc: ['阻挡敌人的步兵，', '在路上与敌人对决。'] },
 };
 Object.assign(TOWER, {
-  mage: { name: '奥术法师塔', short: '法师', icon: 'mage', cost: [100, 120, 180], range: [6.0, 6.6, 7.2], dmg: [16, 24, 36], rate: [1.25, 1.1, .95], burn: [0, 6, 11], air: true, ground: true, light: [30, 38, 48], lcol: [.75, .45, 1], desc: ['追踪奥术弹，无视护甲，', '二级起附带灼烧。'], vs: '克制：骑士 魔像 石像鬼' },
-  frost: { name: '寒霜方尖碑', short: '寒霜', icon: 'frost', cost: [90, 110, 160], range: [5.6, 6.0, 6.5], dmg: [0, 0, 0], rate: [2, 2, 2], slow: [.4, .48, .55], chance: [.1, .15, .2], freeze: [.5, .5, .5], chillT: 1.6, air: false, ground: true, light: [20, 26, 32], lcol: [.5, .85, 1], desc: ['覆盖范围内铺开寒霜波纹，', '施加诅咒减速，偶发短暂冰冻。'], vs: '克制：快怪 火元素' },
-  crypt: { name: '亡灵墓穴', short: '墓穴', icon: 'crypt', cost: [110, 120, 170], range: [6.0, 6.72, 7.44], chance: [.35, .45, .6], cap: [3, 4, 6], n: [3, 3, 3], hp: [50, 75, 110], dmg: [8, 11, 16], rate: [1, 1, 1], air: false, ground: true, light: [22, 28, 36], lcol: [.4, 1, .5], desc: ['附近倒下的人形敌人', '可能复活为你作战。'], vs: '克制：成群的骷髅' },
-  alch: { name: '炼金塔', short: '炼金', icon: 'alch', cost: [100, 115, 170], range: [5.4, 5.9, 6.4], dmg: [2, 3, 4.5], stacks: [5, 6, 8], poisonT: 3.2, rate: [2.8, 2.6, 2.4], zoneR: [1.55, 1.75, 2.0], zoneT: [4.2, 4.8, 5.5], air: false, ground: true, light: [22, 28, 36], lcol: [.45, 1, .35], desc: ['扔出绿色药瓶碎裂成毒池，', '踩上去每 0.5 秒叠一层毒伤。'], vs: '克制：成群的地面怪' },
-  shrine: { name: '圣火祭坛', short: '祭坛', icon: 'shrine', cost: [120, 130, 180], range: [13.8, 15.6, 17.4], haste: [.18, .28, .4], rangeUp: [.06, .1, .14], heal: [0, 5, 9], dmg: [0, 0, 0], rate: [1, 1, 1], air: false, ground: false, light: [60, 75, 95], desc: ['不攻击。加快附近塔的', '攻速和射程，幽灵现形。'], vs: '辅助：放在塔群中间' },
+  mage: { name: '奥术法师塔', short: '法师', icon: 'mage', cost: [100, 120, 180, 600], range: [6.0, 6.6, 7.2, 7.8], dmg: [16, 24, 36, 58], rate: [1.25, 1.1, .95, .82], burn: [0, 6, 11, 18], air: true, ground: true, light: [30, 38, 48, 60], lcol: [.75, .45, 1], desc: ['追踪奥术弹，无视护甲，', '二级起附带灼烧。'], vs: '克制：骑士 魔像 石像鬼' },
+  frost: { name: '寒霜方尖碑', short: '寒霜', icon: 'frost', cost: [90, 110, 160, 520], range: [5.6, 6.0, 6.5, 7.0], dmg: [0, 0, 0, 0], rate: [2, 2, 2, 2], slow: [.4, .48, .55, .62], chance: [.1, .15, .2, .28], freeze: [.5, .5, .5, .6], chillT: 1.6, air: false, ground: true, light: [20, 26, 32, 40], lcol: [.5, .85, 1], desc: ['覆盖范围内铺开寒霜波纹，', '施加诅咒减速，偶发短暂冰冻。'], vs: '克制：快怪 火元素' },
+  crypt: { name: '亡灵墓穴', short: '墓穴', icon: 'crypt', cost: [110, 120, 170, 560], range: [6.0, 6.72, 7.44, 8.16], chance: [.35, .45, .6, .75], cap: [3, 4, 6, 8], n: [3, 3, 3, 3], hp: [50, 75, 110, 170], dmg: [8, 11, 16, 25], rate: [1, 1, 1, 1], air: false, ground: true, light: [22, 28, 36, 45], lcol: [.4, 1, .5], desc: ['附近倒下的人形敌人', '可能复活为你作战。'], vs: '克制：成群的骷髅' },
+  alch: { name: '炼金塔', short: '炼金', icon: 'alch', cost: [100, 115, 170, 560], range: [5.4, 5.9, 6.4, 6.9], dmg: [2, 3, 4.5, 7], stacks: [5, 6, 8, 10], poisonT: 3.2, rate: [2.8, 2.6, 2.4, 2.2], zoneR: [1.55, 1.75, 2.0, 2.3], zoneT: [4.2, 4.8, 5.5, 6.2], air: false, ground: true, light: [22, 28, 36, 45], lcol: [.45, 1, .35], desc: ['扔出绿色药瓶碎裂成毒池，', '踩上去每 0.5 秒叠一层毒伤。'], vs: '克制：成群的地面怪' },
+  shrine: { name: '圣火祭坛', short: '祭坛', icon: 'shrine', cost: [120, 130, 180, 650], range: [13.8, 15.6, 17.4, 19.2], haste: [.18, .28, .4, .55], rangeUp: [.06, .1, .14, .18], heal: [0, 5, 9, 14], dmg: [0, 0, 0, 0], rate: [1, 1, 1, 1], air: false, ground: false, light: [60, 75, 95, 118], desc: ['不攻击。加快附近塔的', '攻速和射程，幽灵现形。'], vs: '辅助：放在塔群中间' },
 });
 TOWER.archer.vs = '克制：飞行单位'; TOWER.bombard.vs = '克制：成群的地面怪'; TOWER.spire.vs = '克制：飞行 群怪 冰冻目标'; TOWER.guard.vs = '克制：拦截地面怪';
+const MAX_LVL = 3;
 const TOWER_KINDS = ['archer', 'bombard', 'spire', 'guard', 'mage', 'frost', 'crypt', 'shrine', 'alch'];
 
-function blueprint(kind, lvl) {
-  const pieces = [], mounts = {};
+function blueprint(kind, tier) {
+  const pieces = [], mounts = {}, lvl = Math.min(tier, 2);
   const piece = (id, order, fn) => {
     const S = new Soup(); fn(S); if (!S.verts) return; let minY = 1e9; for (let i = 1; i < S.P.length; i += 3) minY = Math.min(minY, S.P[i]);
     for (let i = 1; i < S.P.length; i += 3) S.P[i] -= minY; pieces.push({ id, order, y: minY, soup: S });
@@ -206,6 +207,18 @@ function blueprint(kind, lvl) {
     piece('flag', 6, S => { const x = lvl === 2 ? W / 2 - .2 : -W / 2 + .1, z = lvl === 2 ? -D / 2 + .2 : -D / 2 + .1, y0 = lvl === 2 ? 3.1 : .2, y1 = lvl === 2 ? 4.5 : 2.9; S.seg([x, y0, z], [x, y1, z], .04, .028, wd, { l: L_WOOD, n: 4 }); const T = new Soup(); clothPanel(T, { x0: 0, x1: .7, yTop: 0, len: .46, z: 0, col: COL.clothB, col2: mulC(COL.gold, .6), rng, nx: 4, ny: 3, rag: .2, sway: 1.1 }); S.merge(T, { p: [x + .03, y1 - .06, z], ao: null }); });
     mounts.flame = lvl === 0 ? [fx, 1.2, fz] : [fx, .08 + (bs + .1) * .72, fz]; mounts.flameSize = bs; mounts.door = [0, 0, D / 2 + .45]; mounts.top = lvl === 2 ? 3.4 : 2.2;
   }
+  if (tier >= 3) {
+    const gem = (TOWER[kind].lcol || [1, .62, .3]).map(v => Math.min(1, v));
+    piece('gilt', 8, S => {
+      for (const [a, b] of corners) {
+        const x = a * 1.12, z = b * 1.12;
+        S.box(.26, .12, .26, x, .06, z, sl, { l: L_MASON }); S.box(.17, .56, .17, x, .4, z, sdk, { l: L_MASON });
+        S.box(.23, .06, .23, x, .71, z, COL.gold, { l: L_METAL }); S.cone(.1, .3, x, .89, z, COL.gold, { n: 4, l: L_METAL });
+        S.box(.08, .16, .19, x, .42, z, gem, { emis: .75, jit: 0 }); S.box(.19, .16, .08, x, .42, z, gem, { emis: .75, jit: 0 });
+      }
+    });
+    mounts.gilt = true;
+  }
   pieces.sort((a, b) => a.order - b.order);
   return { pieces, mounts };
 }
@@ -291,7 +304,7 @@ class Tower {
     if (this.flame) fxEmbers(this.flame.x, this.flame.y, this.flame.z, 10, .2);
   }
   makeGun() {
-    const mt = this.mounts, L = mt.gunLen, r = mt.gunR, S = new Soup(), br = this.lvl === 2 ? COL.iron : COL.bronze;
+    const mt = this.mounts, L = mt.gunLen, r = mt.gunR, S = new Soup(), br = this.lvl >= 2 ? COL.iron : COL.bronze;
     S.cyl(.42, .12, 0, .06, 0, COL.woodD, { n: 8, l: L_WOOD }); for (const sg of [-1, 1]) { S.box(.09, .34, .62, sg * (r + .07), .26, 0, COL.wood, { l: L_WOOD }); S.cyl(.17, .07, sg * (r + .16), .17, -.12, COL.woodD, { n: 8, r: [0, 0, HPI], l: L_WOOD }); }
     this.carriage = new THREE.Mesh(S.build(), MAT.world); this.carriage.castShadow = this.carriage.receiveShadow = true; this.carriage.position.set(mt.gun[0], mt.gun[1], mt.gun[2]); this.group.add(this.carriage);
     const Bq = new Soup(), o = () => ({ n: 8, l: L_METAL, r: [HPI, 0, 0], rough: .42 });
@@ -311,7 +324,7 @@ class Tower {
     if (mt.rings) { const S = new Soup(); for (let k = 0; k < 7; k++) { if (k === 3) continue; const a = k / 7 * TAU; S.box(.5, .16, .2, Math.cos(a) * 1.0, 0, Math.sin(a) * 1.0, COL.basaltL, { l: L_ROCK, r: [0, -a + HPI, 0] }); } this.ringG = new THREE.Mesh(S.build(), MAT.world); this.ringG.castShadow = true; this.ringG.position.y = -1.25; this.crystal.add(this.ringG); }
     this.group.add(this.crystal);
   }
-  upgrade() { if (this.lvl >= 2 || this.state !== 'active') return false; this.lvl++; this.spent += this.def.cost[this.lvl]; for (const m of this.men) m.lvlUp = true; this.begin(); return true; }
+  upgrade() { if (this.lvl >= MAX_LVL || this.state !== 'active') return false; this.lvl++; this.spent += this.def.cost[this.lvl]; for (const m of this.men) m.lvlUp = true; this.begin(); return true; }
   sell() {
     this.alive = false; this.em.alive = false; this.em.on = 0; LT.emitters[this.idx] = null; this.pad.tower = null;
     for (let i = 0; i < 14; i++) { _tm.compose(_tv.set(this.x + rr(-.7, .7), this.y + rr(.3, 2.4), this.z + rr(-.7, .7)), _tq.set(rr(-1, 1), rr(-1, 1), rr(-1, 1), 1).normalize(), _ts.set(1, 1, 1)); addDebris(this.kind === 'archer' || this.kind === 'guard' ? KIT.plank : KIT.rubble, _tm, null, rr(-2, 2), rr(1, 4), rr(-2, 2), rr(3, 9), rr(2, 3.5)); }
@@ -341,6 +354,7 @@ class Tower {
       return;
     }
     this.appear = Math.min(1, this.appear + dt * 2.2);
+    if (lvl >= 3) FX.add.push(this.x, this.y + .07, this.z, 4.3, 4.3, 0, 0, 2.2, 1.45, .4, (.3 + .1 * Math.sin(G.t * 2.4 + this.idx)) * this.appear, 4, 0, .52, 1);
     TOWER_STUN = this.stun > 0;
     if (TOWER_STUN) { this.stun -= dt; const k = Math.min(1, this.stun * 2); FX.add.push(this.x, this.y + 1.7, this.z, 4.2, 5.6, 0, 0, .2, .5, 1.2, .3 * k, 2, 0, 0, 0); if (rnd() < dt * 5) { const a = rnd() * TAU, h = rr(.6, 3); fxBolt([this.x + Math.cos(a) * .8, this.y + h, this.z + Math.sin(a) * .8], [this.x + Math.cos(a + 1.2) * .8, this.y + h + rr(-.5, .5), this.z + Math.sin(a + 1.2) * .8], .12, [.5, .85, 1.5], .03); } if (rnd() < dt * 18) fxPart(this.x + rr(-.7, .7), this.y + rr(.4, 3.2), this.z + rr(-.7, .7), 0, rr(-.5, .1), 0, rr(.4, .9), rr(.05, .08), .6, 1.1, 2.0, { drag: .5 }); }
     this.em.on = damp(this.em.on, TOWER_STUN ? .12 : 1, TOWER_STUN ? 8 : 3, dt);
@@ -394,7 +408,7 @@ class Tower {
         fxTimed(5, mz.x + dx * .2, mz.y + .1, mz.z + dz * .2, 1.9, 1.9, 4, 3, 1.6, 1, .1); fxTimed(3, mz.x + dx * .3, mz.y + .12, mz.z + dz * .3, .9, .9, 4, 3.2, 2.2, 1, .2, { grow: .8 });
         for (let i = 0; i < 6; i++) fxSmoke(mz.x + dx * .3, mz.y + .1, mz.z + dz * .3, dx * rr(1, 3.4) + rr(-.5, .5), rr(.3, 1.2), dz * rr(1, 3.4) + rr(-.5, .5), rr(1.2, 2.4), rr(.35, .6), .9, .3, .29, .28, .5, { drag: 2.2, rise: .2 });
         fxSparks(mz.x + dx * .2, mz.y, mz.z + dz * .2, 8, 5, 3, 1.8, .6, { lo: 0, hi: .6 });
-        sfx('cannon', this.x, this.z, 1, lvl / 2); FX.shake = Math.min(1, FX.shake + .12);
+        sfx('cannon', this.x, this.z, 1, Math.min(1, lvl / 2)); FX.shake = Math.min(1, FX.shake + .12);
       }
     } else this.gunYaw = angDamp(this.gunYaw, this.yaw + Math.sin(G.t * .3 + this.idx) * .7, 1.2, dt);
     this.carriage.rotation.y = this.gunYaw - this.yaw;
@@ -427,7 +441,7 @@ class Tower {
         cur = nb;
       }
       lightFlash(tgt.x, tgt.y + 1.2, tgt.z, 0x9fd0ff, 520, .22, 16); lightFlash(cp.x, cp.y, cp.z, 0x9fd0ff, 300, .18, 12);
-      sfx('zap', this.x, this.z, 1, lvl / 2); FX.shake = Math.min(1, FX.shake + .08);
+      sfx('zap', this.x, this.z, 1, Math.min(1, lvl / 2)); FX.shake = Math.min(1, FX.shake + .08);
     }
   }
   updGuard(dt, d, lvl) {

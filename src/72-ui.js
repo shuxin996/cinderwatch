@@ -7,6 +7,7 @@ const UI = (() => {
     hud: [], tips: [], tip: null, keys: new Set(), sndArmed: false, vvT: 0, vvN: 0,
   };
   const COLR = { bg: 'rgba(9,11,17,0.86)', bg2: 'rgba(24,27,38,0.94)', bd: '#5d4c35', bdHi: '#e8b04a', tx: '#efe4cd', dim: '#a79e8a', amber: '#e8b04a', ember: '#ff8a3c', cold: '#8fc7ff', red: '#e5553c', dark: '#0b0d14', ok: '#9fd08a' };
+  const DMG_COL = { bolt: '#9fd4ff', frost: '#9fd4ff', arcane: '#d3a6ff', burn: '#ff9a4a', poison: '#8fe86a', blast: '#ffd27a' };
   const _pv = new THREE.Vector3(), _o = new THREE.Vector3(), _d = new THREE.Vector3();
   function proj(x, y, z) { _pv.set(x, y, z).project(R.cam); return { x: (_pv.x * .5 + .5) * R.dw, y: (1 - (_pv.y * .5 + .5)) * R.dh }; }
   U.proj = proj;
@@ -248,6 +249,14 @@ const UI = (() => {
       c.globalAlpha = 1;
       if (b.boss) text(b.name, p.x, y - LH - 2 * pix, COLR.tx, { align: 'c', outline: COLR.dark });
     }
+    { const ns = Math.max(1, Math.round(s * .6)), D = G.dnums, LIFE = .75;
+      for (let i = D.length - 1; i >= 0; i--) {
+        const n = D[i]; n.t += R.frameDt; if (n.t >= LIFE) { D.splice(i, 1); continue; }
+        const u = n.t / LIFE, p = proj(n.x, n.y, n.z), x = Math.round(p.x + n.dx * 3 * ns * u), y = Math.round(p.y - (4 + 14 * (1 - (1 - u) * (1 - u))) * ns);
+        if (x < 0 || x > W || y < 0 || y > H) continue;
+        c.globalAlpha = sat((1 - u) * 2.5); PX.text(c, '' + n.v, x, y, ns, DMG_COL[n.kind] || '#fff1d0', { align: 'c', outline: COLR.dark });
+      }
+      c.globalAlpha = 1; }
     const [iL, iT, iR, iB] = R.safe, Wr = W - iR, Hb = H - iB, tch = U.touch, mouse = U.inside && !tch && !U.panning;
     const over = (x, y, w, h) => mouse && U.mx >= x && U.mx <= x + w && U.my >= y && U.my <= y + h;
     const stats = [['flame', '' + G.lives, U.hurt > 0 ? COLR.red : COLR.tx], ['coin', '' + Math.floor(U.goldShown), U.deny > 0 ? COLR.red : (U.goldBump > 0 ? '#ffe2a0' : COLR.tx)], ['skull', '' + G.slain, U.slainBump > .5 ? '#ffffff' : COLR.tx]];
@@ -381,14 +390,14 @@ const UI = (() => {
         text(ls[0], px + mp, ty, lit || fk ? COLR.tx : COLR.dim); text(ls[1], px + mp, ty + LH + s, COLR.dim); if (ls[2]) text(ls[2], px + mp, ty + LH * 2 + s, COLR.dim); if (ls[3]) text(ls[3], px + mp, ty + LH * 3 + 2 * s, COLR.ok);
         if (tch && m.sel) { const can = G.gold >= TOWER[m.sel].cost[0]; text(can ? '再点一次建造' : '金币不足', px + mp, ty + LH * 4 + 3 * s, can ? COLR.amber : COLR.red); }
       } else {
-        const t = m.tower, d = t.def, maxed = t.lvl >= 2, upc = maxed ? 0 : d.cost[t.lvl + 1], can = !maxed && G.gold >= upc && t.state === 'active', refund = Math.round(t.spent * .6), L1 = t.lvl + 1;
+        const t = m.tower, d = t.def, maxed = t.lvl >= MAX_LVL, upc = maxed ? 0 : d.cost[t.lvl + 1], can = !maxed && G.gold >= upc && t.state === 'active', refund = Math.round(t.spent * .6), L1 = t.lvl + 1;
         const ul = maxed ? '已满级' : '升级 ' + upc, sl = m.sellArm ? '确认 +' + refund : '出售 +' + refund, iw9 = 9 * s, bw3 = Math.max(tw(ul), tw(sl), tw('确认 +' + refund)) + iw9 + 11 * s, bh = (tch ? 24 : 15) * s, by0 = Math.round((bh - LH) / 2);
         const st = towerStat(t.kind, t.lvl) + (t.web > 0 ? ' · 被蛛网缠住' : t.buff > 0 ? ' · 祭坛加持' : '');
         const nx = maxed ? t.kills + ' 次击杀 · 总伤害 ' + Math.round(t.dealt) : '下一级：' + towerStat(t.kind, L1);
-        const wP = Math.max(bw3 * 2 + 3 * s, tw(d.name) + 26 * s, tw(st), tw(nx)) + mp * 2, hP = mp * 2 + LH * 3 + 6 * s + bh, [px, py] = place(wP, hP);
+        const wP = Math.max(bw3 * 2 + 3 * s, tw(d.name) + (MAX_LVL + 1) * 6 * s + 8 * s, tw(st), tw(nx)) + mp * 2, hP = mp * 2 + LH * 3 + 6 * s + bh, [px, py] = place(wP, hP);
         U.menuRect = { x: px, y: py, w: wP, h: hP };
         plate(px, py, wP, hP); text(d.name, px + mp, py + mp - s, COLR.amber);
-        for (let i = 0; i < 3; i++) PX.icon(c, i <= t.lvl ? 'star' : 'starEmpty', px + wP - mp - (3 - i) * 6 * s, py + mp, s);
+        for (let i = 0; i <= MAX_LVL; i++) PX.icon(c, i <= t.lvl ? 'star' : 'starEmpty', px + wP - mp - (MAX_LVL + 1 - i) * 6 * s, py + mp, s);
         text(st, px + mp, py + mp + LH + s, COLR.tx); text(nx, px + mp, py + mp + LH * 2 + 2 * s, maxed ? COLR.dim : COLR.ok);
         const by = py + mp + LH * 3 + 6 * s, bwf = Math.floor((wP - mp * 2 - 3 * s) / 2);
         let r = button(px + mp, by, bwf, bh, 'up', can, () => doUpgrade(t), null, false);

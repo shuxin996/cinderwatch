@@ -66,6 +66,10 @@ function spawnMonster(type, o = {}) {
 function removeMonster(m) { m.dead = true; m.alive = false; if (m.flame) { removeFlame(m.flame); m.flame = null; } if (m.foe) { m.foe = null; } }
 
 function slowMonster(m, f, t) { if (m.def.boss) { f *= .4; t *= .6; } if (m.def.slowRes) f *= 1 - m.def.slowRes; m.slowF = Math.max(m.slowF, f); m.slowT = Math.max(m.slowT, t); }
+function dmgNum(m, v, kind) {
+  if (G.dnums.length >= 90 || !(m.vis || m.fly)) return;
+  G.dnums.push({ x: m.x + rr(-.22, .22), y: m.y + m.def.top * m.scale / m.def.scale + .3, z: m.z + rr(-.22, .22), v: Math.max(1, Math.round(v)), kind, t: 0, dx: rr(-1, 1) });
+}
 function hitMonster(m, dmg, kind, dx, dz, tower) {
   if (m.dead || m.hp <= 0) return false;
   if (m.def.dodge && kind === 'arrow' && rnd() < m.def.dodge) { fxTimed(0, m.x + rr(-.2, .2), m.y + m.hitH + rr(-.2, .3), m.z + rr(-.2, .2), .5, .5, 1.6, 1.3, .7, .7, .18); return false; }
@@ -74,7 +78,7 @@ function hitMonster(m, dmg, kind, dx, dz, tower) {
   if (kind === 'arrow' && m.def.armor) { dmg *= m.def.armor; if (rnd() < .6) { fxSparks(m.x, m.y + m.hitH, m.z, 3, 3, 2.4, 2.2, 1.6, { size: .05 }); } }
   if (m.ward && (kind === 'arrow' || kind === 'blast')) dmg *= m.ward;
   if (m.def.mres && (kind === 'arcane' || kind === 'bolt' || kind === 'frost')) dmg *= m.def.mres;
-  m.hp -= dmg; m.flash = 1; m.flinch = m.def.boss ? Math.max(m.flinch, .25) : 1; m.hitAt = G.t;
+  m.hp -= dmg; dmgNum(m, dmg, kind); m.flash = 1; m.flinch = m.def.boss ? Math.max(m.flinch, .25) : 1; m.hitAt = G.t;
   const kb = (kind === 'blast' ? 2.6 : kind === 'sword' ? 1.3 : kind === 'arrow' ? .7 : .2) / Math.sqrt(m.mass);
   if (!m.fly && (dx || dz)) { const p = pathAt(G.B, m.s, _ap); m.ks += (dx * p.tx + dz * p.tz) * kb; m.kl += (-dx * p.tz + dz * p.tx) * kb; }
   if (tower) { tower.dealt += dmg; tower.recent += dmg; }
@@ -338,8 +342,9 @@ function updateUnits(dt) {
     if (m.slowT > 0) { m.slowT -= dt; if (m.slowT <= 0) m.slowF = 0; }
     if (m.chill > 0) m.chill -= dt;
     if (m.frozen > 0) m.frozen -= dt;
-    if (m.burnT > 0 && !(m.dying > 0)) { m.burnT -= dt; m.hp -= m.burnD * dt; if (m.burnBy) m.burnBy.dealt += m.burnD * dt; if (m.hp <= 0) { killMonster(m, 'burn', 0, 0, m.burnBy); continue; } }
-    if (m.poisonT > 0 && !(m.dying > 0)) { const pd = m.poisonD * m.poisonN * dt; m.poisonT -= dt; if (m.poisonT <= 0) m.poisonN = 0; m.hp -= pd; if (m.poisonBy) { m.poisonBy.dealt += pd; m.poisonBy.recent += pd; } if (m.hp <= 0) { killMonster(m, 'poison', 0, 0, m.poisonBy); continue; } }
+    if (m.burnT > 0 && !(m.dying > 0)) { m.burnT -= dt; m.hp -= m.burnD * dt; m.dotB = (m.dotB || 0) + m.burnD * dt; if (m.burnBy) m.burnBy.dealt += m.burnD * dt; if (m.hp <= 0) { killMonster(m, 'burn', 0, 0, m.burnBy); continue; } }
+    if (m.poisonT > 0 && !(m.dying > 0)) { const pd = m.poisonD * m.poisonN * dt; m.poisonT -= dt; if (m.poisonT <= 0) m.poisonN = 0; m.hp -= pd; m.dotP = (m.dotP || 0) + pd; if (m.poisonBy) { m.poisonBy.dealt += pd; m.poisonBy.recent += pd; } if (m.hp <= 0) { killMonster(m, 'poison', 0, 0, m.poisonBy); continue; } }
+    if (m.dotB || m.dotP) { m.dotT = (m.dotT || 0) + dt; if (m.dotT >= .5) { m.dotT = 0; if (m.dotB >= .5) dmgNum(m, m.dotB, 'burn'); if (m.dotP >= .5) dmgNum(m, m.dotP, 'poison'); m.dotB = m.dotP = 0; } }
     if ((m.def.heal || m.def.ward) && m.vis) { const b0 = m.beat; m.beat += dt * 4.5; if (Math.floor(m.beat / TAU) !== Math.floor(b0 / TAU)) { const r = (m.def.heal || m.def.ward)[0]; if (m.def.heal) fxTimed(4, m.x, m.y + .08, m.z, r * 1.5, r * 1.5, .4, 1.5, .5, .25, .5, { ground: true }); else fxTimed(4, m.x, m.y + .08, m.z, r * 1.5, r * 1.5, .5, .7, 1.5, .22, .5, { ground: true }); } }
     if (m.fly) { updateBat(m, dt); continue; }
     const def = m.def, maxLat = Math.max(0, maxLatBase - m.rad * .7);
