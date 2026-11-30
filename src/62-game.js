@@ -40,19 +40,29 @@ function buildWave(k, level) {
     t += rr(1.6, 3.0) * (boss ? 1.5 : 1);
   }
   q.sort((a, b) => a.t - b.t);
+  if (!boss && k !== ELITE_K && level * WPL + k >= 3 && rnd() < .4) {
+    const key = AFFIX_KEYS[Math.floor(rnd() * AFFIX_KEYS.length)], a = AFFIX[key]; q.affix = key;
+    for (const e of q) { e.affix = key; e.hpMul *= a.hpMul || 1; e.spdMul = a.spdMul || 1; e.regen = a.regen || 0; }
+  }
   return q;
 }
+const AFFIX = {
+  swift: { name: '迅捷', spdMul: 1.18, col: [1.6, 1.4, .3] },
+  tough: { name: '坚韧', hpMul: 1.3, col: [1.5, .45, .3] },
+  regen: { name: '再生', regen: .025, col: [.4, 1.5, .5] },
+};
+const AFFIX_KEYS = Object.keys(AFFIX);
 function startWave() {
-  G.k = G.k % WPL + 1; G.queue = G.nextQueue || buildWave(G.k, G.level); G.nextQueue = null; if (waveNumber() > G.best) { G.best = waveNumber(); try { localStorage.setItem('cinderwatch.best', '' + G.best); } catch (e) {} } G.waveT = 0; G.spawning = true; G.bossWave = G.k === WPL; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
+  G.k = G.k % WPL + 1; G.queue = G.nextQueue || buildWave(G.k, G.level); G.nextQueue = null; G.affix = G.queue.affix || null; if (waveNumber() > G.best) { G.best = waveNumber(); try { localStorage.setItem('cinderwatch.best', '' + G.best); } catch (e) {} } G.waveT = 0; G.spawning = true; G.bossWave = G.k === WPL; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
   sfx(G.bossWave ? 'hornBoss' : 'horn', G.B.cave.x, G.B.cave.z, 1.1);
-  UI.banner(G.bossWave ? '第 ' + waveNumber() + ' 波 · ' + MON[bossType()].name : '第 ' + waveNumber() + ' 波' + (G.k === ELITE_K ? ' · 精英来袭' : ''), G.bossWave ? 3.6 : 2.2, G.bossWave);
+  UI.banner(G.bossWave ? '第 ' + waveNumber() + ' 波 · ' + MON[bossType()].name : '第 ' + waveNumber() + ' 波' + (G.k === ELITE_K ? ' · 精英来袭' : G.affix ? ' · ' + AFFIX[G.affix].name + '之潮' : ''), G.bossWave ? 3.6 : 2.2, G.bossWave);
 }
 function endWave() {
   const l = G.waveLeaks;
   if (l === 0) G.press *= 1.17; else if (l >= 6) G.press *= .8; else if (l >= 3) G.press *= .9;
   if (G.lives <= 6) G.press *= .9;
   G.press = clamp(G.press, .6, 2.2);
-  G.gold += 20 + 6 * G.k + 10 * G.level;
+  G.gold += 20 + 6 * G.k + 10 * G.level + (G.affix ? 15 + 5 * G.level : 0);
 }
 function updateWaves(dt) {
   if (G.phase !== 'play') return;
@@ -61,7 +71,7 @@ function updateWaves(dt) {
     G.waveT += dt;
     while (G.queue.length && G.queue[0].t <= G.waveT) {
       if (G.mons.length > 84) break;
-      const e = G.queue.shift(); spawnMonster(e.type, { hpMul: e.hpMul, elite: e.elite });
+      const e = G.queue.shift(); spawnMonster(e.type, { hpMul: e.hpMul, elite: e.elite, spdMul: e.spdMul, regen: e.regen, affix: e.affix });
     }
     if (!G.queue.length) {
       G.bossAlive = G.mons.some(m => m.def.boss && !m.dead);
@@ -106,7 +116,7 @@ function aiThink(dt) {
   AI.think -= dt; if (AI.think > 0) return; AI.think = .5;
   const B = G.B, towers = G.towers.filter(t => t.alive), empty = B.pads.filter(p => !p.tower), N = towers.length;
   const cnt = {}; for (const k of TOWER_KINDS) cnt[k] = 0; for (const t of towers) cnt[t.kind]++;
-  const ideal = { archer: .22, bombard: .15, spire: .13, guard: .15, mage: .14, frost: .1, crypt: .06, shrine: .05 };
+  const ideal = { archer: .22, bombard: .15, spire: .13, guard: .15, mage: .14, frost: .1, crypt: .06, shrine: .05, alch: .1 };
   const lt = G.leakTypes; let air = 0, armor = 0, swarm = 0; for (const ty in lt) { const c = MON[ty].cat; if (c === 'air') air += lt[ty]; else if (c === 'armor') armor += lt[ty]; else if (c === 'swarm') swarm += lt[ty]; }
   const gatePress = sat(G.leaks / 8);
   const opts = [];
@@ -114,7 +124,7 @@ function aiThink(dt) {
     const def = TOWER[kind];
     let need = ideal[kind] * (N + 1.6) - cnt[kind] + .35;
     if (kind === 'archer') need += air * .2 + (N === 0 ? 1 : 0); if (kind === 'spire') need += air * .12 + armor * .1; if (kind === 'bombard') need += armor * .08 + swarm * .06 + (N >= 2 && cnt.bombard === 0 ? .5 : 0); if (kind === 'guard') need += swarm * .04 + (N >= 1 && cnt.guard === 0 ? .9 : 0);
-    if (kind === 'mage') need += armor * .12 + air * .05; if (kind === 'frost') need += swarm * .05; if ((kind === 'crypt' || kind === 'shrine') && N < 4) need -= .6;
+    if (kind === 'mage') need += armor * .12 + air * .05; if (kind === 'frost' || kind === 'alch') need += swarm * .05; if ((kind === 'crypt' || kind === 'shrine') && N < 4) need -= .6;
     if (need <= 0) continue;
     for (const pad of empty) {
       const cov = padCoverage(pad, def.range[0]) / (def.range[0] * 2);

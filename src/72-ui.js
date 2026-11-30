@@ -93,7 +93,7 @@ const UI = (() => {
       if (PAN[e.code] && !e.ctrlKey && !e.metaKey && !e.altKey) { U.keys.add(e.code); e.preventDefault(); }
       if (e.repeat) return; audioGesture(); U.keepAwake(); U.touch = false;
       const k = e.key;
-      if (k >= '1' && k <= '8') { pickKind(TOWER_KINDS[+k - 1]); e.preventDefault(); }
+      if (k >= '1' && k <= '9' && TOWER_KINDS[+k - 1]) { pickKind(TOWER_KINDS[+k - 1]); e.preventDefault(); }
       else if (k === ' ' || k === 'Enter') { callWave(); e.preventDefault(); }
       else if (k === 'Escape') { U.closeMenu(); }
       else if (k === 'u' || k === 'U') { const t = (U.menu && U.menu.tower) || (U.hover && U.hover.tower); if (t) { touchInput(); doUpgrade(t); } }
@@ -282,7 +282,7 @@ const UI = (() => {
     if (G.phase === 'play' && !G.spawning && !G.bossWave && G.nextQueue && G.nextQueue.length && !U.menu) {
       const cnt = {}; for (const e of G.nextQueue) cnt[e.type] = (cnt[e.type] || 0) + 1;
       const ks = Object.keys(cnt).sort((a, b) => (MON[b].boss ? 99 : cnt[b]) - (MON[a].boss ? 99 : cnt[a])).slice(0, 6), nk = G.k % WPL + 1;
-      const head = '下一波' + (nk === WPL ? ' · 首领' : nk === ELITE_K ? ' · 精英' : '') + '：', rows = [];
+      const head = '下一波' + (nk === WPL ? ' · 首领' : nk === ELITE_K ? ' · 精英' : G.nextQueue.affix ? ' · ' + AFFIX[G.nextQueue.affix].name : '') + '：', rows = [];
       for (let i = 0; i < ks.length; i += 2) rows.push(ks.slice(i, i + 2).map(k => MON[k].name + ' x' + cnt[k]).join('  '));
       let wp = tw(head); for (const r2 of rows) wp = Math.max(wp, tw(r2)); wp += pad * 2;
       const hp2 = LH * (rows.length + 1) + pad * 2 - s, xp = Math.round(W / 2 - wp / 2), yp = yw + hW + g3;
@@ -332,7 +332,7 @@ const UI = (() => {
     } else {
       const first = U.titleT < 16, a = tch ? sat(Math.min(U.titleT - 7.2, first ? 1 : 3 - U.moved, U.manual && !first ? 0 : 1, 62 - U.titleT)) : sat(Math.min(U.titleT - 7.2, 3 - Math.min(U.moved, U.idle > 20 ? U.moved : 0) + (U.titleT < 18 ? 8 : 0)));
       if (a > .02 && !U.menu && !G.paused) {
-        const parts = tch ? ['点击台座建造', '拖动查看战场', '双指或双击缩放'] : ['点击台座建造', '1-8 选择防御塔', '空格键召唤下一波', '滚轮缩放，拖动移动视角'];
+        const parts = tch ? ['点击台座建造', '拖动查看战场', '双指或双击缩放'] : ['点击台座建造', '1-9 选择防御塔', '空格键召唤下一波', '滚轮缩放，拖动移动视角'];
         let lines = [parts.join(' · ')]; if (tw(lines[0]) + pad * 2 > boxW) { lines = parts.length > 3 ? [parts.slice(0, 2).join(' · '), parts.slice(2).join(' · ')] : parts; if (lines.some(l => tw(l) + pad * 2 > boxW)) lines = parts; }
         let w = 0; for (const l of lines) w = Math.max(w, tw(l)); w += pad * 2; const h = LH * lines.length + pad * 2 - s, hx = Math.round((iL + Wr - w) / 2), hy = yUp - h;
         if (w <= boxW) { c.globalAlpha = a; plate(hx, hy, w, h); lines.forEach((l, k) => text(l, hx + w / 2, hy + pad - s + k * LH, COLR.dim, { align: 'c' })); c.globalAlpha = 1; }
@@ -360,16 +360,16 @@ const UI = (() => {
       const place = (wP, hP) => { const below = p.y - hP - 7 * s < y0 + topH + 2 * s && p.y + 26 * s + hP < Hb - 4 * s; return [clamp(Math.round(p.x - wP / 2), 4 * s + iL, Wr - wP - 4 * s), below ? Math.round(p.y + 26 * s) : clamp(Math.round(p.y - hP - 7 * s), Math.min(y0 + topH + 4 * s, Hb - hP - 4 * s), Hb - hP - 4 * s)]; };
       c.globalAlpha = a;
       if (!m.tower) {
-        const bwid = 31 * s, bh = 35 * s, gapb = 3 * s, rowW = 4 * bwid + 3 * gapb, gridH = 2 * bh + gapb;
+        const bwid = 31 * s, bh = 35 * s, gapb = 3 * s, rowW = 5 * bwid + 4 * gapb, gridH = 2 * bh + gapb;
         let lit = null; const fk = U.gp.active ? TOWER_KINDS[m.focus % TOWER_KINDS.length] : null;
-        const lines = k => k ? [TOWER[k].name].concat(TOWER[k].desc, [TOWER[k].vs || '']) : tch ? ['选择防御塔', '点选一座查看功能，', '再点一次即建造。', ''] : ['选择防御塔', '悬停或按 1-8', '查看各自的功能。', ''];
+        const lines = k => k ? [TOWER[k].name].concat(TOWER[k].desc, [TOWER[k].vs || '']) : tch ? ['选择防御塔', '点选一座查看功能，', '再点一次即建造。', ''] : ['选择防御塔', '悬停或按 1-9', '查看各自的功能。', ''];
         let textW = tw('再点一次建造'); for (const k of [null].concat(TOWER_KINDS)) for (const l of lines(k)) textW = Math.max(textW, tw(l));
         const wP = Math.max(rowW, textW) + mp * 2, hP = mp * 2 + LH + 3 * s + gridH + 4 * s + LH * 4 + 3 * s + (tch ? LH + s : 0), [px, py] = place(wP, hP);
         U.menuRect = { x: px, y: py, w: wP, h: hP };
         plate(px, py, wP, hP); text('在此建造', px + mp, py + mp - s, COLR.amber);
         const bx0 = px + Math.round((wP - rowW) / 2), by = py + mp + LH + 3 * s, byG = by;
         TOWER_KINDS.forEach((kind, i) => {
-          const by = byG + Math.floor(i / 4) * (bh + gapb), d = TOWER[kind], can = G.gold >= d.cost[0], bx = bx0 + (i % 4) * (bwid + gapb);
+          const by = byG + Math.floor(i / 5) * (bh + gapb), d = TOWER[kind], can = G.gold >= d.cost[0], bx = bx0 + (i % 5) * (bwid + gapb);
           const r = button(bx, by, bwid, bh, 'b' + kind, can, () => { if (U.touch && m.sel !== kind) { m.sel = kind; sfx('uiHover', m.pad.x, m.pad.z, .8); } else doBuild(m.pad, kind); }, kind, m.sel === kind);
           const [iw, ih] = PX.iconSize(d.icon); PX.icon(c, d.icon, bx + Math.round((bwid - iw * s) / 2), by + 6 * s + r.dy, s, can ? 1 : .45);
           if (!tch) text('' + (i + 1), bx + 3 * s, by + 2 * s + r.dy, COLR.dim);
@@ -383,7 +383,7 @@ const UI = (() => {
       } else {
         const t = m.tower, d = t.def, maxed = t.lvl >= 2, upc = maxed ? 0 : d.cost[t.lvl + 1], can = !maxed && G.gold >= upc && t.state === 'active', refund = Math.round(t.spent * .6), L1 = t.lvl + 1;
         const ul = maxed ? '已满级' : '升级 ' + upc, sl = m.sellArm ? '确认 +' + refund : '出售 +' + refund, iw9 = 9 * s, bw3 = Math.max(tw(ul), tw(sl), tw('确认 +' + refund)) + iw9 + 11 * s, bh = (tch ? 24 : 15) * s, by0 = Math.round((bh - LH) / 2);
-        const st = towerStat(t.kind, t.lvl) + (t.buff > 0 ? ' · 祭坛加持' : '');
+        const st = towerStat(t.kind, t.lvl) + (t.web > 0 ? ' · 被蛛网缠住' : t.buff > 0 ? ' · 祭坛加持' : '');
         const nx = maxed ? t.kills + ' 次击杀 · 总伤害 ' + Math.round(t.dealt) : '下一级：' + towerStat(t.kind, L1);
         const wP = Math.max(bw3 * 2 + 3 * s, tw(d.name) + 26 * s, tw(st), tw(nx)) + mp * 2, hP = mp * 2 + LH * 3 + 6 * s + bh, [px, py] = place(wP, hP);
         U.menuRect = { x: px, y: py, w: wP, h: hP };
