@@ -12,6 +12,7 @@ const ROSTER = {
   wraith: [9, 1, 3, .7, 5, 1.4], toad: [8, 1, 3, .7, 5, .7], wisp: [2.6, 4, 7, .22, 5, .8], drummer: [13, 1, 1, 1, 6, .9], gargoyle: [11, 1, 3, .6, 6, .9],
   necro: [18, 1, 1, 1.2, 7, .9], mummy: [15, 1, 2, .9, 7, .9], brute: [32, 1, 1, 2, 8, .7], golem: [40, 1, 1, 2, 8, .7], brood: [30, 1, 1, 2, 9, .6],
   thief: [7, 1, 3, .5, 3, 1.1], fireel: [9, 1, 3, .6, 4, 1.1], iceel: [10, 1, 3, .6, 5, 1], shieldskel: [14, 1, 2, .8, 5, 1], priest: [15, 1, 1, 1, 6, .9], vampire: [14, 1, 2, .9, 6, .8], ram: [28, 1, 1, 1.6, 8, .7], arcgolem: [34, 1, 1, 2, 9, .6],
+  hexer: [14, 1, 1, 1.1, 5, 1], blinkrat: [3.2, 2, 5, .28, 3, 1.4], spore: [8.5, 1, 3, .75, 4, 1.1],
 };
 function waveMenu(k, level) {
   const w = (level * WPL + k) * 5 / WPL, bio = G.B.bio, menu = [];
@@ -50,6 +51,8 @@ const AFFIX = {
   swift: { name: '迅捷', spdMul: 1.18, col: [1.6, 1.4, .3] },
   tough: { name: '坚韧', hpMul: 1.3, col: [1.5, .45, .3] },
   regen: { name: '再生', regen: .025, col: [.4, 1.5, .5] },
+  venom: { name: '剧毒', hpMul: 1.08, col: [.45, 1.7, .35] },
+  frenzy: { name: '狂乱', spdMul: 1.06, col: [1.7, .55, .9] },
 };
 const AFFIX_KEYS = Object.keys(AFFIX);
 function startWave() {

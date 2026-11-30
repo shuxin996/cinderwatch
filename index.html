@@ -759,7 +759,7 @@ const BIOMES = [
     wat: [0, 1, 1, 0], watA: [.012, .02, .03], watB: [.3, .4, .5], fall: [0, 1, 1, 0], fallA: [.022, .034, .054], fallB: [.2, .27, .38], spray: 'water',
     relief: [1.7, .5, 1, 0], puddles: 11, ponds: 1, sway: 1, wind: 1,
     wx: { n: [.05, 0], velA: [.35, -.12, .18], swayA: [.5, .5], sizeA: [.03, .055], colA: [.75, .8, .95, 1], alA: [.5, 0, 0], yA: [-1, 9], velB: [0, 0, 0], swayB: [0, 0], sizeB: [.05, .05], colB: [1, 1, 1, 1], alB: [0, 0, 0], yB: [0, 1], amb: [.1, .14, .22] },
-    mobs: { ghoul: 1.6, wraith: 1.6, necro: 1.5 }, early: { wraith: 3, necro: 5 }, boss: ['giant', 'ogre'], tints: { wisp: [.75, .6, 1.3] }, wispHex: 0xb090ff,
+    mobs: { ghoul: 1.6, wraith: 1.6, necro: 1.5, hexer: 1.4, blinkrat: 1.2 }, early: { wraith: 3, necro: 5, hexer: 4 }, boss: ['giant', 'ogre'], tints: { wisp: [.75, .6, 1.3] }, wispHex: 0xb090ff,
     trees: [['tree', 13, 2.6, 4.6]], stumps: 6, rocks: 70, tufts: 320, webs: 4,
   },
   {
@@ -772,7 +772,7 @@ const BIOMES = [
     wat: [1, 0, .3, .35], watA: [.03, .075, .12], watB: [.4, .48, .58], fall: [1, 0, .96, 0], fallA: [.1, .17, .27], fallB: [.46, .58, .72], spray: 'none',
     relief: [1.5, .4, 1.15, 0], puddles: 8, ponds: 2, sway: .8, wind: 1.25, beacon: .8,
     wx: { n: [.68, .16], velA: [.55, -1.5, .3], swayA: [.28, 1.1], sizeA: [.055, .1], colA: [1, 1.05, 1.15, 1], alA: [.95, 0, .12], yA: [-3, 15], velB: [2.6, -1.1, 1.3], swayB: [.5, 1.6], sizeB: [.035, .06], colB: [.95, 1, 1.1, 1], alB: [.6, 0, .5], yB: [-2, 9], amb: [.4, .48, .62] },
-    mobs: { wolf: 2.4, golem: 1.8, wraith: 1.3, toad: 0, wisp: .5, slime: .6 }, early: { wolf: 2, golem: 6 }, boss: ['jotun'], tints: { wolf: [1.9, 2.0, 2.2], golem: [.8, 1.05, 1.5], wisp: [.5, .9, 1.5], gargoyle: [.9, 1.1, 1.4], toad: [.8, 1.1, 1.4], brute: [1.3, 1.25, 3.0] }, wispHex: 0x80c0ff,
+    mobs: { wolf: 2.4, golem: 1.8, wraith: 1.3, toad: 0, wisp: .5, slime: .6, blinkrat: 1.5, hexer: 1.1 }, early: { wolf: 2, golem: 6, blinkrat: 3 }, boss: ['jotun'], tints: { wolf: [1.9, 2.0, 2.2], golem: [.8, 1.05, 1.5], wisp: [.5, .9, 1.5], gargoyle: [.9, 1.1, 1.4], toad: [.8, 1.1, 1.4], brute: [1.3, 1.25, 3.0], blinkrat: [.85, 1.1, 1.6] }, wispHex: 0x80c0ff,
     trees: [['pine', 17, 2.8, 5.4], ['tree', 4, 2.6, 4.2]], stumps: 4, rocks: 52, tufts: 110, webs: 0,
   },
   {
@@ -785,7 +785,7 @@ const BIOMES = [
     wat: [3, .3, .55, 0], watA: [.012, .026, .012], watB: [.1, .2, .045], fall: [0, .8, .9, 0], fallA: [.016, .034, .018], fallB: [.17, .27, .18], spray: 'water',
     relief: [1.0, .3, .7, 0], puddles: 15, ponds: 4, sway: .6, wind: .7,
     wx: { n: [.045, .09], velA: [.12, .02, .08], swayA: [1.3, .45], sizeA: [.05, .085], colA: [1.3, 1.9, .4, 0], alA: [1, 1.3, 0], yA: [.3, 3.4], velB: [.2, -.07, .12], swayB: [.6, .4], sizeB: [.03, .05], colB: [.7, .95, .7, 1], alB: [.5, 0, 0], yB: [-1, 7], amb: [.09, .2, .15] },
-    mobs: { toad: 3.5, wisp: 2.4, spider: 2, brood: 2, slime: 1.6, mummy: 0, bomber: .5 }, early: { toad: 2, wisp: 3, brood: 6 }, boss: ['queen'], tints: { golem: [.75, 1.0, .6], wisp: [.5, 1.4, .7], wolf: [.7, .75, .6], gargoyle: [.8, 1, .8] }, wispHex: 0x70ffa0,
+    mobs: { toad: 3.5, wisp: 2.4, spider: 2, brood: 2, slime: 1.6, mummy: 0, bomber: .5, spore: 2.2 }, early: { toad: 2, wisp: 3, brood: 6, spore: 3 }, boss: ['queen'], tints: { golem: [.75, 1.0, .6], wisp: [.5, 1.4, .7], wolf: [.7, .75, .6], gargoyle: [.8, 1, .8], spore: [.45, 1.5, .4] }, wispHex: 0x70ffa0,
     trees: [['willow', 9, 3.0, 4.6], ['tree', 5, 2.6, 4.4]], stumps: 8, rocks: 42, tufts: 420, webs: 3,
   },
   {
@@ -798,7 +798,7 @@ const BIOMES = [
     wat: [2, 1, 1.5, .5], watA: [.22, .02, 0], watB: [.03, .026, .03], fall: [2, .45, 1.2, 0], fallA: [2.1, .56, .07], fallB: [.2, .02, .008], spray: 'lava',
     relief: [1.9, .7, 1.1, 0], puddles: 0, ponds: 2, sway: .7, wind: .9, bankGlow: 1, vein: 1,
     wx: { n: [.26, .12], velA: [.3, -.42, .16], swayA: [.5, .7], sizeA: [.035, .07], colA: [.3, .28, .3, 1], alA: [.85, 0, 0], yA: [-3, 14], velB: [.2, .85, .12], swayB: [.7, .9], sizeB: [.03, .05], colB: [2.6, .9, .14, 0], alB: [1, 2.2, .3], yB: [-2, 10], amb: [.5, .3, .26] },
-    mobs: { bomber: 2.4, gargoyle: 2, golem: 1.8, toad: 0, slime: .5, wisp: 1.4 }, early: { bomber: 2, gargoyle: 4, golem: 6 }, boss: ['colossus'], tints: { golem: [1.5, .5, .26], wolf: [.75, .45, .4], wisp: [1.5, .6, .2], gargoyle: [1.2, .7, .6], toad: [1.2, .7, .5] }, wispHex: 0xff8030,
+    mobs: { bomber: 2.4, gargoyle: 2, golem: 1.8, toad: 0, slime: .5, wisp: 1.4, hexer: 1.2, spore: .8 }, early: { bomber: 2, gargoyle: 4, golem: 6 }, boss: ['colossus'], tints: { golem: [1.5, .5, .26], wolf: [.75, .45, .4], wisp: [1.5, .6, .2], gargoyle: [1.2, .7, .6], toad: [1.2, .7, .5] }, wispHex: 0xff8030,
     trees: [['charred', 11, 2.6, 4.4]], stumps: 4, rocks: 80, tufts: 40, webs: 0,
   },
   {
@@ -811,7 +811,7 @@ const BIOMES = [
     wat: [0, 1, 1, 0], watA: [.008, .04, .045], watB: [.3, .4, .4], fall: [0, 1, 1, 0], fallA: [.02, .06, .07], fallB: [.24, .36, .38], spray: 'water',
     relief: [1.4, .25, .8, .55], puddles: 0, ponds: 2, sway: 1.3, wind: 1.2, beacon: .62,
     wx: { n: [.1, .22], velA: [.5, -.05, .25], swayA: [.6, .5], sizeA: [.03, .05], colA: [.95, .78, .6, 1], alA: [.5, 0, 0], yA: [-1, 8], velB: [4.2, -.1, 1.9], swayB: [.25, 1.2], sizeB: [.025, .045], colB: [.9, .72, .55, 1], alB: [.42, 0, .9], yB: [-.5, 4.5], amb: [.3, .22, .3] },
-    mobs: { mummy: 3, scarab: 2.4, spider: .6, bomber: 1.3, ghoul: 1.3, toad: 0, slime: .4 }, early: { mummy: 4, scarab: 2 }, boss: ['king'], tints: { golem: [1.5, 1.1, .72], wolf: [1.5, 1.2, .8], wisp: [1.4, 1.0, .4], gargoyle: [1.5, 1.2, .9], toad: [1.3, 1.1, .7] }, wispHex: 0xffc060,
+    mobs: { mummy: 3, scarab: 2.4, spider: .6, bomber: 1.3, ghoul: 1.3, toad: 0, slime: .4, blinkrat: 1.3, spore: 1.1 }, early: { mummy: 4, scarab: 2, blinkrat: 3 }, boss: ['king'], tints: { golem: [1.5, 1.1, .72], wolf: [1.5, 1.2, .8], wisp: [1.4, 1.0, .4], gargoyle: [1.5, 1.2, .9], toad: [1.3, 1.1, .7], blinkrat: [1.2, .85, .55] }, wispHex: 0xffc060,
     trees: [['palm', 9, 3.0, 4.6], ['tree', 2, 2.4, 3.4]], stumps: 2, rocks: 44, tufts: 150, webs: 0,
   },
 ];
@@ -2966,9 +2966,9 @@ const TOWER = {
 };
 Object.assign(TOWER, {
   mage: { name: '奥术法师塔', short: '法师', icon: 'mage', cost: [100, 120, 180], range: [6.0, 6.6, 7.2], dmg: [16, 24, 36], rate: [1.25, 1.1, .95], burn: [0, 6, 11], air: true, ground: true, light: [30, 38, 48], lcol: [.75, .45, 1], desc: ['追踪奥术弹，无视护甲，', '二级起附带灼烧。'], vs: '克制：骑士 魔像 石像鬼' },
-  frost: { name: '寒霜方尖碑', short: '寒霜', icon: 'frost', cost: [90, 110, 160], range: [5.6, 6.0, 6.5], dmg: [0, 0, 0], rate: [2, 2, 2], slow: [.4, .48, .55], chance: [.1, .15, .2], freeze: [.5, .5, .5], air: false, ground: true, light: [20, 26, 32], lcol: [.5, .85, 1], desc: ['向四周扩散寒气群体减速，', '每 2 秒有几率短暂冻住敌人。'], vs: '克制：快怪 火元素' },
+  frost: { name: '寒霜方尖碑', short: '寒霜', icon: 'frost', cost: [90, 110, 160], range: [5.6, 6.0, 6.5], dmg: [0, 0, 0], rate: [2, 2, 2], slow: [.4, .48, .55], chance: [.1, .15, .2], freeze: [.5, .5, .5], chillT: 1.6, air: false, ground: true, light: [20, 26, 32], lcol: [.5, .85, 1], desc: ['覆盖范围内铺开寒霜波纹，', '施加诅咒减速，偶发短暂冰冻。'], vs: '克制：快怪 火元素' },
   crypt: { name: '亡灵墓穴', short: '墓穴', icon: 'crypt', cost: [110, 120, 170], range: [6.0, 6.72, 7.44], chance: [.35, .45, .6], cap: [3, 4, 6], n: [3, 3, 3], hp: [50, 75, 110], dmg: [8, 11, 16], rate: [1, 1, 1], air: false, ground: true, light: [22, 28, 36], lcol: [.4, 1, .5], desc: ['附近倒下的人形敌人', '可能复活为你作战。'], vs: '克制：成群的骷髅' },
-  alch: { name: '炼金塔', short: '炼金', icon: 'alch', cost: [100, 115, 170], range: [5.4, 5.9, 6.4], dmg: [2, 3, 4.5], stacks: [5, 6, 8], poisonT: 3, rate: [2.8, 2.6, 2.4], zoneR: [1.4, 1.6, 1.8], zoneT: [4, 4.5, 5], air: false, ground: true, light: [22, 28, 36], lcol: [.45, 1, .35], desc: ['向路面泼洒毒液形成毒池，', '持续毒伤，层数可叠加。'], vs: '克制：成群的地面怪' },
+  alch: { name: '炼金塔', short: '炼金', icon: 'alch', cost: [100, 115, 170], range: [5.4, 5.9, 6.4], dmg: [2, 3, 4.5], stacks: [5, 6, 8], poisonT: 3.2, rate: [2.8, 2.6, 2.4], zoneR: [1.55, 1.75, 2.0], zoneT: [4.2, 4.8, 5.5], air: false, ground: true, light: [22, 28, 36], lcol: [.45, 1, .35], desc: ['扔出绿色药瓶碎裂成毒池，', '踩上去每 0.5 秒叠一层毒伤。'], vs: '克制：成群的地面怪' },
   shrine: { name: '圣火祭坛', short: '祭坛', icon: 'shrine', cost: [120, 130, 180], range: [13.8, 15.6, 17.4], haste: [.18, .28, .4], rangeUp: [.06, .1, .14], heal: [0, 5, 9], dmg: [0, 0, 0], rate: [1, 1, 1], air: false, ground: false, light: [60, 75, 95], desc: ['不攻击。加快附近塔的', '攻速和射程，幽灵现形。'], vs: '辅助：放在塔群中间' },
 });
 TOWER.archer.vs = '克制：飞行单位'; TOWER.bombard.vs = '克制：成群的地面怪'; TOWER.spire.vs = '克制：飞行 群怪 冰冻目标'; TOWER.guard.vs = '克制：拦截地面怪';
@@ -3410,21 +3410,30 @@ class Tower {
     }
   }
   updFrost(dt, d, lvl) {
-    const r = this.range, r2 = r * r, on = G.phase === 'play' && !TOWER_STUN;
+    const r = this.range, on = G.phase === 'play' && !TOWER_STUN;
     this.fz = (this.fz === undefined ? d.rate[lvl] : this.fz) - dt;
     const pulse = on && this.fz <= 0; if (this.fz <= 0) this.fz = d.rate[lvl];
     const c = 1 - sat(this.fz / d.rate[lvl]), cp = this.animOrb(dt, c, [.45, .85, 1.35]), cx = cp.x, cy = cp.y, cz = cp.z;
     this.em.I = d.light[lvl] * (.8 + .5 * c);
     if (on) {
-      FX.add.push(this.x, this.y + .1, this.z, r * 2, r * 2, 0, 0, .35, .7, 1.3, .13 * (.75 + .25 * Math.sin(G.t * 1.7 + this.idx)) * this.appear, 4, 0, .52, 1);
-      if (rnd() < dt * 9) { const a = rnd() * TAU, q = rr(.15, .5) * r, v = r * .35; fxPart(this.x + Math.cos(a) * q, this.y + rr(.15, .5), this.z + Math.sin(a) * q, Math.cos(a) * v, rr(0, .2), Math.sin(a) * v, rr(.8, 1.4), rr(.05, .08), .9, 1.4, 2.2, { drag: .6 }); }
+      const veil = .11 * (.8 + .2 * Math.sin(G.t * 1.4 + this.idx)) * this.appear;
+      FX.add.push(this.x, this.y + .08, this.z, r * 2, r * 2, 0, 0, .32, .68, 1.35, veil, 4, 0, .52, 1);
+      for (let k = 0; k < 3; k++) {
+        const u = ((G.t * (.55 + k * .08) + this.idx * .37 + k * .33) % 1.35) / 1.35, rw = (.2 + .8 * u) * r * 2, ra = (1 - u) * (.28 - k * .05) * this.appear;
+        FX.add.push(this.x, this.y + .06 + k * .02, this.z, rw, rw, 0, 0, .4 + k * .05, .78, 1.45, ra, 4, 0, .52, 1);
+      }
+      if (rnd() < dt * 11) { const a = rnd() * TAU, q = Math.sqrt(rnd()) * r; fxPart(this.x + Math.cos(a) * q, this.y + rr(.08, .35), this.z + Math.sin(a) * q, Math.cos(a) * rr(-.2, .4), rr(0, .25), Math.sin(a) * rr(-.2, .4), rr(.7, 1.3), rr(.045, .07), .85, 1.35, 2.1, { drag: .7 }); }
       for (const m of G.mons) {
         if (m.dead || m.hp <= 0 || !m.vis || (m.fly ? !d.air : !d.ground)) continue;
         const rm = r + m.rad; if (dist2(m.x, m.z, this.x, this.z) > rm * rm) continue;
-        slowMonster(m, d.slow[lvl], .4);
+        applyFrostCurse(m, d.slow[lvl], d.chillT, this);
         if (pulse && rnd() < d.chance[lvl]) freezeMonster(m, d.freeze[lvl], this);
       }
-      if (pulse) { fxTimed(4, this.x, this.y + .08, this.z, r * 2.1, r * 2.1, .6, 1.1, 1.9, .5, .5, { ground: true }); lightFlash(cx, cy, cz, 0xa0e0ff, 160, .2, 9); }
+      if (pulse) {
+        fxTimed(4, this.x, this.y + .07, this.z, r * 2.15, r * 2.15, .55, 1.05, 1.85, .55, .55, { ground: true });
+        fxTimed(4, this.x, this.y + .09, this.z, r * 1.35, r * 1.35, .7, 1.25, 2.1, .4, .35, { ground: true });
+        lightFlash(cx, cy, cz, 0xa0e0ff, 180, .22, 10); sfx('zap', this.x, this.z, .35, .08);
+      }
     }
   }
   updAlch(dt, d, lvl) {
@@ -3437,9 +3446,9 @@ class Tower {
     if (tgt && this.cool <= 0) {
       this.cool = d.rate[lvl] * rr(.95, 1.05);
       const dist = Math.hypot(tgt.x - this.x, tgt.z - this.z), T = clamp(dist / 7, .6, 1.1), q = aimPoint(tgt, T, _ap2);
-      G.shells.push({ x0: px, y0: py, z0: pz, tx: q.x, ty: G.B.heightAt(q.x, q.z) + .05, tz: q.z, t: 0, T, poison: true, lvl, tower: this, x: px, y: py, z: pz, sm: 0, arc: 1.4 + dist * .2 });
-      for (let i = 0; i < 6; i++) fxPart(px, py, pz, rr(-1, 1), rr(.5, 2), rr(-1, 1), rr(.3, .6), .06, .6, 2.0, .4, { grav: 5 });
-      sfx('bow', this.x, this.z, .6, .1);
+      G.shells.push({ x0: px, y0: py, z0: pz, tx: q.x, ty: G.B.heightAt(q.x, q.z) + .05, tz: q.z, t: 0, T, poison: true, bottle: true, lvl, tower: this, x: px, y: py, z: pz, sm: 0, spin: rnd() * TAU, arc: 1.4 + dist * .2 });
+      for (let i = 0; i < 8; i++) fxPart(px, py, pz, rr(-1.2, 1.2), rr(.6, 2.2), rr(-1.2, 1.2), rr(.35, .7), .055, .55, 2.1, .35, { grav: 5 });
+      sfx('bow', this.x, this.z, .55, .15);
     }
   }
   updCrypt(dt, d, lvl) {
@@ -3504,8 +3513,13 @@ function updateProjectiles(dt) {
     const s = Sh[i]; s.t += dt; const u = Math.min(1, s.t / s.T);
     s.x = lerp(s.x0, s.tx, u); s.z = lerp(s.z0, s.tz, u); s.y = lerp(s.y0, s.ty, u) + s.arc * 4 * u * (1 - u);
     if (s.poison) {
-      FX.add.push(s.x, s.y, s.z, .32, .32, 0, 0, .9, 3.2, .6, 1, 0, 0, 0, 0); FX.add.push(s.x, s.y, s.z, 1.1, 1.1, 0, 0, .25, .9, .2, .3, 2, 0, 0, 0);
-      s.sm += dt * 24; while (s.sm > 1) { s.sm -= 1; fxPart(s.x, s.y, s.z, rr(-.3, .3), rr(-.4, .2), rr(-.3, .3), rr(.3, .6), .05, .6, 2.0, .4, { grav: 3 }); }
+      s.spin = (s.spin || 0) + dt * 9;
+      FX.add.push(s.x, s.y, s.z, .38, .48, 0, 0, .55, 2.6, .45, 1, 0, 0, 0, 0);
+      FX.add.push(s.x, s.y + .08, s.z, .22, .22, 0, 0, 1.1, 3.4, .7, 1, 0, 0, 0, 0);
+      FX.add.push(s.x, s.y, s.z, 1.25, 1.25, 0, 0, .22, .95, .2, .32, 2, 0, 0, 0);
+      const bx = Math.cos(s.spin) * .12, bz = Math.sin(s.spin) * .12;
+      FX.segs.push(s.x + bx, s.y + .16, s.z + bz, .04, s.x - bx, s.y - .18, s.z - bz, .07, .45, 2.2, .35, .9);
+      s.sm += dt * 26; while (s.sm > 1) { s.sm -= 1; fxPart(s.x, s.y, s.z, rr(-.35, .35), rr(-.5, .25), rr(-.35, .35), rr(.35, .7), .05, .55, 2.1, .35, { grav: 3.2 }); }
       if (u >= 1) { swapRemove(Sh, i); poisonPool(s.tx, s.ty, s.tz, s.tower, s.lvl); }
       continue;
     }
@@ -3547,25 +3561,29 @@ function updateOrbs(dt) {
     }
   }
 }
-function poisonPool(x, y, z, tower, lvl) {
-  const d = tower.def, zr = d.zoneR[lvl];
-  G.zones.push({ x, y, z, r: zr, t: 0, T: d.zoneT[lvl], tick: 0, tower, lvl });
-  fxTimed(4, x, y + .05, z, zr * 2.6, zr * 2.6, .5, 1.8, .4, .7, .4, { ground: true });
-  for (let i = 0; i < 12; i++) { const a = rnd() * TAU; fxPart(x, y + .15, z, Math.cos(a) * rr(1, 3), rr(1, 3), Math.sin(a) * rr(1, 3), rr(.4, .8), rr(.05, .08), .6, 2.0, .4, { grav: 6, drag: .5 }); }
-  lightFlash(x, y + .5, z, 0x80ff60, 200, .2, 8); sfx('squelch', x, z, .6, .8);
+function poisonPool(x, y, z, tower, lvl, o = {}) {
+  const d = tower && tower.def, zr = o.r || d.zoneR[lvl], zt = o.T || d.zoneT[lvl];
+  G.zones.push({ x, y, z, r: zr, t: 0, T: zt, tick: 0, tower: tower || null, lvl: lvl || 0, dps: o.dps, stacks: o.stacks, poisonT: o.poisonT });
+  fxTimed(4, x, y + .05, z, zr * 2.7, zr * 2.7, .45, 1.9, .35, .75, .45, { ground: true });
+  fxTimed(4, x, y + .06, z, zr * 1.5, zr * 1.5, .7, 2.3, .5, .55, .3, { ground: true });
+  FX.decals.add(G.B.heightAt, x, z, zr * 1.35, .01, .04, .012, .7, 28);
+  for (let i = 0; i < 16; i++) { const a = rnd() * TAU; fxPart(x, y + .18, z, Math.cos(a) * rr(1.2, 3.4), rr(1.2, 3.6), Math.sin(a) * rr(1.2, 3.4), rr(.4, .9), rr(.05, .09), .55, 2.15, .35, { grav: 6.5, drag: .45 }); }
+  lightFlash(x, y + .45, z, 0x80ff60, 240, .24, 9); sfx('squelch', x, z, .75, .85); sfx('explode', x, z, .25, .95);
 }
 function updateZones(dt) {
   const Z = G.zones;
   for (let i = Z.length - 1; i >= 0; i--) {
     const z = Z[i]; z.t += dt; if (z.t >= z.T) { swapRemove(Z, i); continue; }
-    const a = Math.min(1, z.t * 4, (z.T - z.t) * 1.5), d = z.tower.def, l = z.lvl;
-    FX.add.push(z.x, z.y + .07, z.z, z.r * 2.2, z.r * 2.2, 0, 0, .3, 1.1, .25, .6 * a, 4, 0, .52, 1);
-    if (rnd() < dt * 12) { const an = rnd() * TAU, q = Math.sqrt(rnd()) * z.r; fxPart(z.x + Math.cos(an) * q, z.y + .1, z.z + Math.sin(an) * q, 0, rr(.3, .8), 0, rr(.5, 1), .05, .6, 2.0, .4, { drag: 1 }); }
-    z.tick -= dt; if (z.tick > 0) continue; z.tick = .6;
+    const a = Math.min(1, z.t * 4, (z.T - z.t) * 1.5), d = z.tower && z.tower.def, l = z.lvl;
+    const dps = z.dps !== undefined ? z.dps : d.dmg[l], cap = z.stacks !== undefined ? z.stacks : d.stacks[l], pt = z.poisonT !== undefined ? z.poisonT : d.poisonT;
+    FX.add.push(z.x, z.y + .06, z.z, z.r * 2.25, z.r * 2.25, 0, 0, .28, 1.15, .22, .62 * a, 4, 0, .52, 1);
+    FX.add.push(z.x, z.y + .08, z.z, z.r * 1.55, z.r * 1.55, 0, 0, .45, 1.6, .3, .28 * a * (.7 + .3 * Math.sin(G.t * 4 + z.x)), 4, 0, .52, 1);
+    if (rnd() < dt * 14) { const an = rnd() * TAU, q = Math.sqrt(rnd()) * z.r; fxPart(z.x + Math.cos(an) * q, z.y + .12, z.z + Math.sin(an) * q, 0, rr(.25, .85), 0, rr(.5, 1.1), .05, .55, 2.1, .35, { drag: 1, rise: .2 }); }
+    z.tick -= dt; if (z.tick > 0) continue; z.tick = .5;
     for (const m of G.mons) {
       if (m.dead || m.fly || m.hp <= 0 || !m.vis) continue;
       const r2 = z.r + m.rad; if (dist2(m.x, m.z, z.x, z.z) > r2 * r2) continue;
-      applyPoison(m, d.dmg[l], d.stacks[l], d.poisonT, z.tower);
+      applyPoison(m, dps, cap, pt, z.tower);
     }
   }
 }
@@ -3573,6 +3591,11 @@ function applyPoison(m, dps, cap, T, tower) {
   if (m.dead || m.hp <= 0 || m.def.poisonImm) return;
   const n = m.poisonT > 0 ? m.poisonN : 0;
   m.poisonN = Math.min(Math.max(cap, n), n + 1); m.poisonD = Math.max(m.poisonT > 0 ? m.poisonD : 0, dps); m.poisonT = T; m.poisonBy = tower;
+}
+function applyFrostCurse(m, slow, T, tower) {
+  if (m.dead || m.hp <= 0) return;
+  slowMonster(m, slow, T);
+  m.chill = Math.max(m.chill || 0, T); m.chillBy = tower;
 }
 function applyBurn(m, dps, T, tower) {
   if (m.dead || m.hp <= 0 || m.def.burnImm) return;
@@ -3619,8 +3642,8 @@ function towerStat(k, l) {
   if (k === 'guard') return d.n[l] + ' 名步兵 · ' + d.hp[l] + ' 生命';
   if (k === 'crypt') return '复活率 ' + Math.round(d.chance[l] * 100) + '% · 上限 ' + d.cap[l];
   if (k === 'shrine') return '攻速 +' + Math.round(d.haste[l] * 100) + '% · 射程 +' + Math.round(d.rangeUp[l] * 100) + '%';
-  if (k === 'frost') return '减速 ' + Math.round(d.slow[l] * 100) + '% · 冰冻率 ' + Math.round(d.chance[l] * 100) + '%';
-  if (k === 'alch') return '毒伤 ' + d.dmg[l] + '/秒 · 最多 ' + d.stacks[l] + ' 层';
+  if (k === 'frost') return '诅咒减速 ' + Math.round(d.slow[l] * 100) + '% · 冰冻 ' + Math.round(d.chance[l] * 100) + '%/2秒';
+  if (k === 'alch') return '毒池 ' + d.dmg[l] + '/秒 · 0.5秒叠层 · 上限 ' + d.stacks[l];
   return '射程 ' + d.range[l].toFixed(1) + ' · 伤害 ' + d.dmg[l];
 }
 
@@ -3661,6 +3684,9 @@ const MON = {
   vampire: { name: '吸血鬼', tip: '飞行单位，死后化作一群蝙蝠。', hp: 80, spd: 1.7, rad: .32, mass: 1, bounty: 14, lives: 2, hitH: 0, top: .6, dmg: 0, atkT: 1, eye: [4, .5, .5], scale: 1.1, fly: true, split: ['bat', 3], death: 'bat', cat: 'air', alt: [2.6, 3.3], flap: 11, tint: [1.6, .45, .5] },
   ram: { name: '攻城槌', tip: '冲撞路边的塔，让它瘫痪几秒。', hp: 320, spd: .75, rad: .5, mass: 9, bounty: 28, lives: 2, hitH: 1.0, top: 1.95, dmg: 20, atkT: 1.4, eye: [3.6, 1.4, .3], scale: 1.45, ram: { every: 6.5, r: 3.4, stun: 2.2 }, death: 'flesh', cat: 'armor', tint: [1.1, .8, .6] },
   arcgolem: { name: '奥术傀儡', tip: '魔法抗性很高，法术只造成一半伤害。', hp: 420, spd: .66, rad: .5, mass: 9, bounty: 32, lives: 2, hitH: 1.1, top: 2.1, dmg: 24, atkT: 1.5, eye: [2.4, 1.2, 4], scale: 1.45, armor: .6, mres: .5, death: 'rock', cat: 'armor', tint: [.9, .7, 1.6] },
+  hexer: { name: '咒缚萨满', tip: '周期性诅咒附近的塔，降低攻速。优先击杀。', hp: 88, spd: 1.05, rad: .3, mass: 1.5, bounty: 15, lives: 1, hitH: .8, top: 1.75, dmg: 6, atkT: 1.15, eye: [1.2, 2.8, 3.2], scale: 1.05, hex: { every: 5.2, r: 4.6, t: 2.6 }, death: 'bones', tint: [.55, .7, 1.35] },
+  blinkrat: { name: '影跃鼠', tip: '每隔数秒向前影跃一段路，难以用慢塔拖住。', hp: 18, spd: 2.35, rad: .2, mass: .4, bounty: 5, lives: 1, hitH: .2, top: .5, dmg: 3, atkT: .55, eye: [3.2, .4, .3], scale: 1, blink: { every: 4.2, dist: 1.85 }, death: 'fur', cat: 'swarm', tint: [.55, .45, .75] },
+  spore: { name: '孢囊怪', tip: '死亡时在原地留下一片毒雾。', hp: 70, spd: .95, rad: .4, mass: 2, bounty: 10, lives: 1, hitH: .32, top: .78, dmg: 7, atkT: 1.15, eye: [1.6, 2.6, .5], scale: 1.05, deathPool: { r: 1.5, T: 3.6, dps: 3.2, stacks: 5, poisonT: 2.8 }, death: 'goo', hop: [.9, 2.1], tint: [.55, 1.4, .45] },
 };
 
 function spawnMonster(type, o = {}) {
@@ -3670,7 +3696,7 @@ function spawnMonster(type, o = {}) {
     x: 0, y: 0, z: 0, yaw: 0, ph: rnd() * 6, mv: 1, vf: def.spd, spdNow: def.spd, spdMul: rr(.93, 1.07) * (o.spdMul || 1), slowT: 0, slowF: 0,
     flash: 0, flinch: 0, atk: -1, cd: rr(.1, .5), foe: null, prog: 0, vis: false, dead: false, dying: 0, ks: 0, kl: 0, hop: rnd(), rad: def.rad * (o.radMul || 1), mass: def.mass,
     hitH: def.hitH, scale: def.scale * rr(.95, 1.05), fly: !!def.fly, torch: false, flame: null, tint: (bt && bt[type]) || def.tint || null, men: 0, struck: false, step: 0, alive: true, lI: 0, lx: 0, ly: 0, lz: 0, lseed: rnd() * 9, vx: 0, vz: 0, pop: o.pop || 0,
-    haste: 0, hitAt: -9, beat: rnd() * 6, eth: false, gT: rnd() * 4, cast: 0, sumN: 0, sumT: def.summon ? def.summon.every * rr(.45, .7) : 0, stT: def.stomp ? def.stomp.every * .6 : def.ram ? def.ram.every * .5 : 0, frozen: 0, burnT: 0, burnD: 0, poisonT: 0, poisonN: 0, poisonD: 0, chill: 0, ward: 0, rage: false,
+    haste: 0, hitAt: -9, beat: rnd() * 6, eth: false, gT: rnd() * 4, cast: 0, sumN: 0, sumT: def.summon ? def.summon.every * rr(.45, .7) : 0, stT: def.stomp ? def.stomp.every * .6 : def.ram ? def.ram.every * .5 : def.hex ? def.hex.every * .55 : 0, blT: def.blink ? def.blink.every * rr(.35, .7) : 0, frozen: 0, burnT: 0, burnD: 0, poisonT: 0, poisonN: 0, poisonD: 0, chill: 0, ward: 0, rage: false,
     pack: 0, dashT: 0, panicked: false, riseT: 0, revived: false, regen: o.regen || 0, affix: o.affix || null,
   };
   m.home = m.lane = m.lat;
@@ -3742,6 +3768,8 @@ function killMonster(m, kind, dx, dz, tower) {
     sfx('squelch', m.x, m.z, .8, big ? .8 : .2);
   }
   if (def.split && G.mons.length < 90) { const [ty, n] = def.split; for (let i = 0; i < n; i++) { const u = n > 1 ? i / (n - 1) * 2 - 1 : 0, q = spawnMonster(ty, { s: Math.max(.5, m.s - .15 - .1 * Math.abs(u)), lat: clamp(m.lat + u * .34, -.95, .95), hpMul: m.maxHp / def.hp * (m.fly ? .6 : 1), pop: 1 }); if (q.fly) { q.x = m.x + u * .4; q.y = m.y; q.z = m.z; q.s = m.s; q.vx = rr(-2, 2); q.vz = rr(-2, 2); } else q.kl = u * 2.2; } }
+  if (def.deathPool) { const dp = def.deathPool; poisonPool(m.x, m.y, m.z, null, 0, dp); }
+  if (m.affix === 'venom' && !m.fly) poisonPool(m.x, m.y, m.z, null, 0, { r: 1.2, T: 2.8, dps: 2.4, stacks: 4, poisonT: 2.4 });
   const raised = tryRaise(m);
   if (m.torch && m.flame) fxEmbers(m.flame.x, m.flame.y, m.flame.z, 8, .15);
   if (!m.revived) dropCoins(m.x, m.y + m.hitH * .6, m.z, Math.round(def.bounty * G.bountyMul * (m.elite ? 2 : 1)), clamp(Math.round(def.bounty / 3), 1, 6));
@@ -3817,6 +3845,9 @@ const RIGS = {
   priest(m) { m.weapon = KIT.item.staff; m.staff = true; m.hood = true; m.robe = true; return rigHuman(KIT.skel, SPEC.skel, m); },
   ram(m) { m.weapon = KIT.item.club; m.wScale = 1.35; m.heavy = true; return rigHuman(KIT.ogre, SPEC.ogre, m); },
   arcgolem(m) { m.heavy = true; return rigHuman(KIT.golem, SPEC.golem, m); },
+  hexer(m) { m.weapon = KIT.item.staff; m.staff = true; m.hood = true; m.robe = true; return rigHuman(KIT.skel, SPEC.skel, m); },
+  blinkrat: m => rigRat(m),
+  spore: m => rigSlime(m),
   fireel: m => rigWraith(m), iceel: m => rigWraith(m), vampire: m => rigBat(m, KIT.garg, .1, .06),
 };
 function rigMonster(m) { return RIGS[m.type](m); }
@@ -3825,6 +3856,7 @@ const EYES = {
   ghoul: OGRE_EYE, brute: OGRE_EYE, jotun: OGRE_EYE, golem: [.04, .1, .17, .05], colossus: [.04, .1, .17, .05], necro: SKEL_EYE, drummer: SKEL_EYE, bomber: SKEL_EYE, mummy: SKEL_EYE, king: [.058, .185, .152, .075],
   spider: BUG_EYE, scarab: BUG_EYE, brood: [.05, .055, .19, .022], queen: [.05, .055, .19, .016], wolf: [.05, .27, .63, .04], wraith: [.045, 1.04, .17, .055], toad: [.125, .345, .285, .035], gargoyle: [.045, .15, .28, .045], wisp: null,
   thief: SKEL_EYE, shieldskel: SKEL_EYE, priest: SKEL_EYE, ram: OGRE_EYE, arcgolem: [.04, .1, .17, .05], fireel: [.045, 1.04, .17, .055], iceel: [.045, 1.04, .17, .055], vampire: [.045, .15, .28, .045],
+  hexer: SKEL_EYE, blinkrat: [.05, .03, .42, .05], spore: [.13, .2, .44, .08],
 };
 function drawMonster(m, t) {
   const M = (() => { const t0 = m.tint; if (m.frozen > 0) m.tint = [.7, 1.2, 2.2]; const r = rigMonster(m); m.tint = t0; return r; })(), ey = EYES[m.type], c = m.def.eye, sc = m.scale, tw = .8 + .2 * Math.sin(t * 9 + m.lseed * 7), ty = m.type;
@@ -3838,9 +3870,12 @@ function drawMonster(m, t) {
   else if (ty === 'colossus' && rnd() < (m.rage ? .5 : .12)) fxPart(m.x + rr(-.7, .7), m.y + rr(.6, 3), m.z + rr(-.7, .7), rr(-.3, .3), rr(.6, 1.8), rr(-.3, .3), rr(.6, 1.2), rr(.05, .08), 2.6, .9, .15, { drag: .3, wob: 1, rise: .3 });
   if (m.torch && m.flame) { const p = RIGOUT.torch; m.flame.x = p.x; m.flame.y = p.y; m.flame.z = p.z; m.lx = p.x; m.ly = p.y + .2; m.lz = p.z; }
   if (m.slowT > 0 && rnd() < .2) { const a = rnd() * TAU; fxBolt([m.x, m.y + m.hitH, m.z], [m.x + Math.cos(a) * m.rad * 1.4, m.y + m.hitH + rr(-.3, .4), m.z + Math.sin(a) * m.rad * 1.4], .08, [.4, .65, 1.3], .028); }
+  if (m.chill > 0) { FX.add.push(m.x, m.y + m.hitH * .55 + .15, m.z, 1.35 * sc, 1.6 * sc, 0, 0, .4, .75, 1.5, .22 + .08 * Math.sin(t * 6 + m.lseed), 2, 0, 0, 0); if (rnd() < .18) { const a = rnd() * TAU; fxPart(m.x + Math.cos(a) * m.rad, m.y + m.hitH * .7, m.z + Math.sin(a) * m.rad, 0, rr(-.2, .15), 0, rr(.4, .8), .045, .8, 1.3, 2.1, { drag: 1 }); } }
   if (m.burnT > 0 && rnd() < .6) fxPart(m.x + rr(-.2, .2), m.y + rr(.2, 1) * (m.hitH + .4), m.z + rr(-.2, .2), rr(-.2, .2), rr(.8, 1.6), rr(-.2, .2), rr(.3, .6), rr(.05, .08), 2.6, 1.1, .25, { drag: .5, rise: .5 });
   if (m.poisonT > 0 && rnd() < .12 + .08 * m.poisonN) fxPart(m.x + rr(-.2, .2), m.y + rr(.2, 1) * (m.hitH + .3), m.z + rr(-.2, .2), rr(-.1, .1), rr(.3, .8), rr(-.1, .1), rr(.3, .6), rr(.05, .07), .6, 2.0, .4, { drag: .6, rise: .3 });
   if (m.frozen > 0) FX.add.push(m.x, m.y + m.hitH + .3, m.z, 1.5 * sc, 1.8 * sc, 0, 0, .35, .7, 1.4, .35, 2, 0, 0, 0);
+  if (ty === 'hexer' && m.cast > 0) FX.add.push(m.x, m.y + m.hitH * 1.5, m.z, 2.8 * m.cast, 2.8 * m.cast, 0, 0, .55, .7, 1.8, .3 * m.cast, 2, 0, 0, 0);
+  if (ty === 'spore' && rnd() < .25) fxPart(m.x + rr(-.25, .25), m.y + rr(.15, .7), m.z + rr(-.25, .25), 0, rr(.2, .6), 0, rr(.4, .8), .05, .5, 1.8, .35, { drag: .8 });
   if (m.elite) FX.add.push(m.x, m.y + .08, m.z, m.rad * 6, m.rad * 6, 0, 0, 1.8, 1.1, .3, .4 + .2 * Math.sin(t * 5), 4, 0, .52, 1);
   if (m.affix && !m.fly && !m.elite) { const k = AFFIX[m.affix].col; FX.add.push(m.x, m.y + .08, m.z, m.rad * 4.5, m.rad * 4.5, 0, 0, k[0], k[1], k[2], .3, 4, 0, .52, 1); }
   if (ty === 'fireel') { FX.add.push(m.x, m.y + .8, m.z, 2.2, 2.4, 0, 0, 1.4, .5, .12, .3, 2, 0, 0, 0); if (rnd() < .7) fxPart(m.x + rr(-.25, .25), m.y + rr(.2, 1.3), m.z + rr(-.25, .25), 0, rr(.8, 1.6), 0, rr(.3, .6), rr(.05, .09), 2.8, 1.1, .2, { drag: .5, rise: .6 }); }
@@ -3950,6 +3985,7 @@ function updateUnits(dt) {
     if (m.dead) continue;
     m.flash = Math.max(0, m.flash - dt * 7); m.flinch = Math.max(0, m.flinch - dt * 4.2);
     if (m.slowT > 0) { m.slowT -= dt; if (m.slowT <= 0) m.slowF = 0; }
+    if (m.chill > 0) m.chill -= dt;
     if (m.frozen > 0) m.frozen -= dt;
     if (m.burnT > 0 && !(m.dying > 0)) { m.burnT -= dt; m.hp -= m.burnD * dt; if (m.burnBy) m.burnBy.dealt += m.burnD * dt; if (m.hp <= 0) { killMonster(m, 'burn', 0, 0, m.burnBy); continue; } }
     if (m.poisonT > 0 && !(m.dying > 0)) { const pd = m.poisonD * m.poisonN * dt; m.poisonT -= dt; if (m.poisonT <= 0) m.poisonN = 0; m.hp -= pd; if (m.poisonBy) { m.poisonBy.dealt += pd; m.poisonBy.recent += pd; } if (m.hp <= 0) { killMonster(m, 'poison', 0, 0, m.poisonBy); continue; } }
@@ -3990,8 +4026,33 @@ function updateUnits(dt) {
         if (hit) { m.cast = 1; sfx('bossStep', m.x, m.z, .8, 1); sfx('hammer', m.x, m.z, .9, .2); FX.shake = Math.min(1, FX.shake + .3); fxTimed(4, m.x, m.y + .08, m.z, def.ram.r * 2, def.ram.r * 2, 1.2, .7, .3, .5, .5, { ground: true }); }
       }
     }
+    if (def.hex && m.vis && !(m.frozen > 0)) {
+      m.stT -= dt;
+      if (m.stT <= 0) {
+        m.stT = def.hex.every; let hit = false;
+        for (const tw of G.towers) {
+          if (!tw.alive || tw.state !== 'active' || tw.kind === 'shrine') continue;
+          if (dist2(tw.x, tw.z, m.x, m.z) > def.hex.r * def.hex.r) continue;
+          tw.web = Math.max(tw.web || 0, def.hex.t); hit = true;
+          fxBolt([m.x, m.y + m.hitH + .2, m.z], [tw.x, tw.y + 1.6, tw.z], .35, [.55, .7, 1.7], .045);
+          fxTimed(5, tw.x, tw.y + 1.8, tw.z, 2.2, 2.2, .5, .75, 1.8, .7, .28);
+        }
+        if (hit) { m.cast = 1; sfx('zap', m.x, m.z, .55, .2); }
+      }
+    }
+    if (def.blink && m.vis && !(m.frozen > 0) && !m.foe) {
+      m.blT -= dt;
+      if (m.blT <= 0) {
+        m.blT = def.blink.every; const ox = m.x, oz = m.z, oy = m.y;
+        m.s = Math.min(B.L - .5, m.s + def.blink.dist);
+        const p = pathAt(B, m.s, _ap); m.x = p.x - p.tz * m.lat; m.z = p.z + p.tx * m.lat; m.y = p.y + .02;
+        fxTimed(5, ox, oy + .25, oz, 1.4, 1.4, .7, .45, 1.4, .7, .22); fxTimed(5, m.x, m.y + .25, m.z, 1.4, 1.4, .7, .45, 1.4, .7, .22);
+        fxBolt([ox, oy + .3, oz], [m.x, m.y + .3, m.z], .2, [.7, .5, 1.5], .04); sfx('batScreech', m.x, m.z, .35, .4);
+      }
+    }
     let want = def.spd * m.spdMul * (1 - m.slowF) * (1 + m.haste) * (m.frozen > 0 ? 0 : 1), hopMul = 1;
     if (def.frenzy) want *= 1 + def.frenzy * (1 - m.hp / m.maxHp);
+    if (m.affix === 'frenzy') want *= 1 + .45 * (1 - m.hp / m.maxHp);
     if (m.pack) want *= 1 + m.pack;
     if (m.dashT > 0) { m.dashT -= dt; want *= 1 + def.panic[0]; if (rnd() < dt * 20) fxDust(m.x, m.y + .05, m.z, 1, .3, { a: .3 }); }
     if (m.riseT > 0) { m.riseT -= dt; want = 0; }
@@ -4100,6 +4161,7 @@ const ROSTER = {
   wraith: [9, 1, 3, .7, 5, 1.4], toad: [8, 1, 3, .7, 5, .7], wisp: [2.6, 4, 7, .22, 5, .8], drummer: [13, 1, 1, 1, 6, .9], gargoyle: [11, 1, 3, .6, 6, .9],
   necro: [18, 1, 1, 1.2, 7, .9], mummy: [15, 1, 2, .9, 7, .9], brute: [32, 1, 1, 2, 8, .7], golem: [40, 1, 1, 2, 8, .7], brood: [30, 1, 1, 2, 9, .6],
   thief: [7, 1, 3, .5, 3, 1.1], fireel: [9, 1, 3, .6, 4, 1.1], iceel: [10, 1, 3, .6, 5, 1], shieldskel: [14, 1, 2, .8, 5, 1], priest: [15, 1, 1, 1, 6, .9], vampire: [14, 1, 2, .9, 6, .8], ram: [28, 1, 1, 1.6, 8, .7], arcgolem: [34, 1, 1, 2, 9, .6],
+  hexer: [14, 1, 1, 1.1, 5, 1], blinkrat: [3.2, 2, 5, .28, 3, 1.4], spore: [8.5, 1, 3, .75, 4, 1.1],
 };
 function waveMenu(k, level) {
   const w = (level * WPL + k) * 5 / WPL, bio = G.B.bio, menu = [];
@@ -4138,6 +4200,8 @@ const AFFIX = {
   swift: { name: '迅捷', spdMul: 1.18, col: [1.6, 1.4, .3] },
   tough: { name: '坚韧', hpMul: 1.3, col: [1.5, .45, .3] },
   regen: { name: '再生', regen: .025, col: [.4, 1.5, .5] },
+  venom: { name: '剧毒', hpMul: 1.08, col: [.45, 1.7, .35] },
+  frenzy: { name: '狂乱', spdMul: 1.06, col: [1.7, .55, .9] },
 };
 const AFFIX_KEYS = Object.keys(AFFIX);
 function startWave() {

@@ -11,9 +11,9 @@ const TOWER = {
 };
 Object.assign(TOWER, {
   mage: { name: '奥术法师塔', short: '法师', icon: 'mage', cost: [100, 120, 180], range: [6.0, 6.6, 7.2], dmg: [16, 24, 36], rate: [1.25, 1.1, .95], burn: [0, 6, 11], air: true, ground: true, light: [30, 38, 48], lcol: [.75, .45, 1], desc: ['追踪奥术弹，无视护甲，', '二级起附带灼烧。'], vs: '克制：骑士 魔像 石像鬼' },
-  frost: { name: '寒霜方尖碑', short: '寒霜', icon: 'frost', cost: [90, 110, 160], range: [5.6, 6.0, 6.5], dmg: [0, 0, 0], rate: [2, 2, 2], slow: [.4, .48, .55], chance: [.1, .15, .2], freeze: [.5, .5, .5], air: false, ground: true, light: [20, 26, 32], lcol: [.5, .85, 1], desc: ['向四周扩散寒气群体减速，', '每 2 秒有几率短暂冻住敌人。'], vs: '克制：快怪 火元素' },
+  frost: { name: '寒霜方尖碑', short: '寒霜', icon: 'frost', cost: [90, 110, 160], range: [5.6, 6.0, 6.5], dmg: [0, 0, 0], rate: [2, 2, 2], slow: [.4, .48, .55], chance: [.1, .15, .2], freeze: [.5, .5, .5], chillT: 1.6, air: false, ground: true, light: [20, 26, 32], lcol: [.5, .85, 1], desc: ['覆盖范围内铺开寒霜波纹，', '施加诅咒减速，偶发短暂冰冻。'], vs: '克制：快怪 火元素' },
   crypt: { name: '亡灵墓穴', short: '墓穴', icon: 'crypt', cost: [110, 120, 170], range: [6.0, 6.72, 7.44], chance: [.35, .45, .6], cap: [3, 4, 6], n: [3, 3, 3], hp: [50, 75, 110], dmg: [8, 11, 16], rate: [1, 1, 1], air: false, ground: true, light: [22, 28, 36], lcol: [.4, 1, .5], desc: ['附近倒下的人形敌人', '可能复活为你作战。'], vs: '克制：成群的骷髅' },
-  alch: { name: '炼金塔', short: '炼金', icon: 'alch', cost: [100, 115, 170], range: [5.4, 5.9, 6.4], dmg: [2, 3, 4.5], stacks: [5, 6, 8], poisonT: 3, rate: [2.8, 2.6, 2.4], zoneR: [1.4, 1.6, 1.8], zoneT: [4, 4.5, 5], air: false, ground: true, light: [22, 28, 36], lcol: [.45, 1, .35], desc: ['向路面泼洒毒液形成毒池，', '持续毒伤，层数可叠加。'], vs: '克制：成群的地面怪' },
+  alch: { name: '炼金塔', short: '炼金', icon: 'alch', cost: [100, 115, 170], range: [5.4, 5.9, 6.4], dmg: [2, 3, 4.5], stacks: [5, 6, 8], poisonT: 3.2, rate: [2.8, 2.6, 2.4], zoneR: [1.55, 1.75, 2.0], zoneT: [4.2, 4.8, 5.5], air: false, ground: true, light: [22, 28, 36], lcol: [.45, 1, .35], desc: ['扔出绿色药瓶碎裂成毒池，', '踩上去每 0.5 秒叠一层毒伤。'], vs: '克制：成群的地面怪' },
   shrine: { name: '圣火祭坛', short: '祭坛', icon: 'shrine', cost: [120, 130, 180], range: [13.8, 15.6, 17.4], haste: [.18, .28, .4], rangeUp: [.06, .1, .14], heal: [0, 5, 9], dmg: [0, 0, 0], rate: [1, 1, 1], air: false, ground: false, light: [60, 75, 95], desc: ['不攻击。加快附近塔的', '攻速和射程，幽灵现形。'], vs: '辅助：放在塔群中间' },
 });
 TOWER.archer.vs = '克制：飞行单位'; TOWER.bombard.vs = '克制：成群的地面怪'; TOWER.spire.vs = '克制：飞行 群怪 冰冻目标'; TOWER.guard.vs = '克制：拦截地面怪';
@@ -455,21 +455,30 @@ class Tower {
     }
   }
   updFrost(dt, d, lvl) {
-    const r = this.range, r2 = r * r, on = G.phase === 'play' && !TOWER_STUN;
+    const r = this.range, on = G.phase === 'play' && !TOWER_STUN;
     this.fz = (this.fz === undefined ? d.rate[lvl] : this.fz) - dt;
     const pulse = on && this.fz <= 0; if (this.fz <= 0) this.fz = d.rate[lvl];
     const c = 1 - sat(this.fz / d.rate[lvl]), cp = this.animOrb(dt, c, [.45, .85, 1.35]), cx = cp.x, cy = cp.y, cz = cp.z;
     this.em.I = d.light[lvl] * (.8 + .5 * c);
     if (on) {
-      FX.add.push(this.x, this.y + .1, this.z, r * 2, r * 2, 0, 0, .35, .7, 1.3, .13 * (.75 + .25 * Math.sin(G.t * 1.7 + this.idx)) * this.appear, 4, 0, .52, 1);
-      if (rnd() < dt * 9) { const a = rnd() * TAU, q = rr(.15, .5) * r, v = r * .35; fxPart(this.x + Math.cos(a) * q, this.y + rr(.15, .5), this.z + Math.sin(a) * q, Math.cos(a) * v, rr(0, .2), Math.sin(a) * v, rr(.8, 1.4), rr(.05, .08), .9, 1.4, 2.2, { drag: .6 }); }
+      const veil = .11 * (.8 + .2 * Math.sin(G.t * 1.4 + this.idx)) * this.appear;
+      FX.add.push(this.x, this.y + .08, this.z, r * 2, r * 2, 0, 0, .32, .68, 1.35, veil, 4, 0, .52, 1);
+      for (let k = 0; k < 3; k++) {
+        const u = ((G.t * (.55 + k * .08) + this.idx * .37 + k * .33) % 1.35) / 1.35, rw = (.2 + .8 * u) * r * 2, ra = (1 - u) * (.28 - k * .05) * this.appear;
+        FX.add.push(this.x, this.y + .06 + k * .02, this.z, rw, rw, 0, 0, .4 + k * .05, .78, 1.45, ra, 4, 0, .52, 1);
+      }
+      if (rnd() < dt * 11) { const a = rnd() * TAU, q = Math.sqrt(rnd()) * r; fxPart(this.x + Math.cos(a) * q, this.y + rr(.08, .35), this.z + Math.sin(a) * q, Math.cos(a) * rr(-.2, .4), rr(0, .25), Math.sin(a) * rr(-.2, .4), rr(.7, 1.3), rr(.045, .07), .85, 1.35, 2.1, { drag: .7 }); }
       for (const m of G.mons) {
         if (m.dead || m.hp <= 0 || !m.vis || (m.fly ? !d.air : !d.ground)) continue;
         const rm = r + m.rad; if (dist2(m.x, m.z, this.x, this.z) > rm * rm) continue;
-        slowMonster(m, d.slow[lvl], .4);
+        applyFrostCurse(m, d.slow[lvl], d.chillT, this);
         if (pulse && rnd() < d.chance[lvl]) freezeMonster(m, d.freeze[lvl], this);
       }
-      if (pulse) { fxTimed(4, this.x, this.y + .08, this.z, r * 2.1, r * 2.1, .6, 1.1, 1.9, .5, .5, { ground: true }); lightFlash(cx, cy, cz, 0xa0e0ff, 160, .2, 9); }
+      if (pulse) {
+        fxTimed(4, this.x, this.y + .07, this.z, r * 2.15, r * 2.15, .55, 1.05, 1.85, .55, .55, { ground: true });
+        fxTimed(4, this.x, this.y + .09, this.z, r * 1.35, r * 1.35, .7, 1.25, 2.1, .4, .35, { ground: true });
+        lightFlash(cx, cy, cz, 0xa0e0ff, 180, .22, 10); sfx('zap', this.x, this.z, .35, .08);
+      }
     }
   }
   updAlch(dt, d, lvl) {
@@ -482,9 +491,9 @@ class Tower {
     if (tgt && this.cool <= 0) {
       this.cool = d.rate[lvl] * rr(.95, 1.05);
       const dist = Math.hypot(tgt.x - this.x, tgt.z - this.z), T = clamp(dist / 7, .6, 1.1), q = aimPoint(tgt, T, _ap2);
-      G.shells.push({ x0: px, y0: py, z0: pz, tx: q.x, ty: G.B.heightAt(q.x, q.z) + .05, tz: q.z, t: 0, T, poison: true, lvl, tower: this, x: px, y: py, z: pz, sm: 0, arc: 1.4 + dist * .2 });
-      for (let i = 0; i < 6; i++) fxPart(px, py, pz, rr(-1, 1), rr(.5, 2), rr(-1, 1), rr(.3, .6), .06, .6, 2.0, .4, { grav: 5 });
-      sfx('bow', this.x, this.z, .6, .1);
+      G.shells.push({ x0: px, y0: py, z0: pz, tx: q.x, ty: G.B.heightAt(q.x, q.z) + .05, tz: q.z, t: 0, T, poison: true, bottle: true, lvl, tower: this, x: px, y: py, z: pz, sm: 0, spin: rnd() * TAU, arc: 1.4 + dist * .2 });
+      for (let i = 0; i < 8; i++) fxPart(px, py, pz, rr(-1.2, 1.2), rr(.6, 2.2), rr(-1.2, 1.2), rr(.35, .7), .055, .55, 2.1, .35, { grav: 5 });
+      sfx('bow', this.x, this.z, .55, .15);
     }
   }
   updCrypt(dt, d, lvl) {
@@ -549,8 +558,13 @@ function updateProjectiles(dt) {
     const s = Sh[i]; s.t += dt; const u = Math.min(1, s.t / s.T);
     s.x = lerp(s.x0, s.tx, u); s.z = lerp(s.z0, s.tz, u); s.y = lerp(s.y0, s.ty, u) + s.arc * 4 * u * (1 - u);
     if (s.poison) {
-      FX.add.push(s.x, s.y, s.z, .32, .32, 0, 0, .9, 3.2, .6, 1, 0, 0, 0, 0); FX.add.push(s.x, s.y, s.z, 1.1, 1.1, 0, 0, .25, .9, .2, .3, 2, 0, 0, 0);
-      s.sm += dt * 24; while (s.sm > 1) { s.sm -= 1; fxPart(s.x, s.y, s.z, rr(-.3, .3), rr(-.4, .2), rr(-.3, .3), rr(.3, .6), .05, .6, 2.0, .4, { grav: 3 }); }
+      s.spin = (s.spin || 0) + dt * 9;
+      FX.add.push(s.x, s.y, s.z, .38, .48, 0, 0, .55, 2.6, .45, 1, 0, 0, 0, 0);
+      FX.add.push(s.x, s.y + .08, s.z, .22, .22, 0, 0, 1.1, 3.4, .7, 1, 0, 0, 0, 0);
+      FX.add.push(s.x, s.y, s.z, 1.25, 1.25, 0, 0, .22, .95, .2, .32, 2, 0, 0, 0);
+      const bx = Math.cos(s.spin) * .12, bz = Math.sin(s.spin) * .12;
+      FX.segs.push(s.x + bx, s.y + .16, s.z + bz, .04, s.x - bx, s.y - .18, s.z - bz, .07, .45, 2.2, .35, .9);
+      s.sm += dt * 26; while (s.sm > 1) { s.sm -= 1; fxPart(s.x, s.y, s.z, rr(-.35, .35), rr(-.5, .25), rr(-.35, .35), rr(.35, .7), .05, .55, 2.1, .35, { grav: 3.2 }); }
       if (u >= 1) { swapRemove(Sh, i); poisonPool(s.tx, s.ty, s.tz, s.tower, s.lvl); }
       continue;
     }
@@ -592,25 +606,29 @@ function updateOrbs(dt) {
     }
   }
 }
-function poisonPool(x, y, z, tower, lvl) {
-  const d = tower.def, zr = d.zoneR[lvl];
-  G.zones.push({ x, y, z, r: zr, t: 0, T: d.zoneT[lvl], tick: 0, tower, lvl });
-  fxTimed(4, x, y + .05, z, zr * 2.6, zr * 2.6, .5, 1.8, .4, .7, .4, { ground: true });
-  for (let i = 0; i < 12; i++) { const a = rnd() * TAU; fxPart(x, y + .15, z, Math.cos(a) * rr(1, 3), rr(1, 3), Math.sin(a) * rr(1, 3), rr(.4, .8), rr(.05, .08), .6, 2.0, .4, { grav: 6, drag: .5 }); }
-  lightFlash(x, y + .5, z, 0x80ff60, 200, .2, 8); sfx('squelch', x, z, .6, .8);
+function poisonPool(x, y, z, tower, lvl, o = {}) {
+  const d = tower && tower.def, zr = o.r || d.zoneR[lvl], zt = o.T || d.zoneT[lvl];
+  G.zones.push({ x, y, z, r: zr, t: 0, T: zt, tick: 0, tower: tower || null, lvl: lvl || 0, dps: o.dps, stacks: o.stacks, poisonT: o.poisonT });
+  fxTimed(4, x, y + .05, z, zr * 2.7, zr * 2.7, .45, 1.9, .35, .75, .45, { ground: true });
+  fxTimed(4, x, y + .06, z, zr * 1.5, zr * 1.5, .7, 2.3, .5, .55, .3, { ground: true });
+  FX.decals.add(G.B.heightAt, x, z, zr * 1.35, .01, .04, .012, .7, 28);
+  for (let i = 0; i < 16; i++) { const a = rnd() * TAU; fxPart(x, y + .18, z, Math.cos(a) * rr(1.2, 3.4), rr(1.2, 3.6), Math.sin(a) * rr(1.2, 3.4), rr(.4, .9), rr(.05, .09), .55, 2.15, .35, { grav: 6.5, drag: .45 }); }
+  lightFlash(x, y + .45, z, 0x80ff60, 240, .24, 9); sfx('squelch', x, z, .75, .85); sfx('explode', x, z, .25, .95);
 }
 function updateZones(dt) {
   const Z = G.zones;
   for (let i = Z.length - 1; i >= 0; i--) {
     const z = Z[i]; z.t += dt; if (z.t >= z.T) { swapRemove(Z, i); continue; }
-    const a = Math.min(1, z.t * 4, (z.T - z.t) * 1.5), d = z.tower.def, l = z.lvl;
-    FX.add.push(z.x, z.y + .07, z.z, z.r * 2.2, z.r * 2.2, 0, 0, .3, 1.1, .25, .6 * a, 4, 0, .52, 1);
-    if (rnd() < dt * 12) { const an = rnd() * TAU, q = Math.sqrt(rnd()) * z.r; fxPart(z.x + Math.cos(an) * q, z.y + .1, z.z + Math.sin(an) * q, 0, rr(.3, .8), 0, rr(.5, 1), .05, .6, 2.0, .4, { drag: 1 }); }
-    z.tick -= dt; if (z.tick > 0) continue; z.tick = .6;
+    const a = Math.min(1, z.t * 4, (z.T - z.t) * 1.5), d = z.tower && z.tower.def, l = z.lvl;
+    const dps = z.dps !== undefined ? z.dps : d.dmg[l], cap = z.stacks !== undefined ? z.stacks : d.stacks[l], pt = z.poisonT !== undefined ? z.poisonT : d.poisonT;
+    FX.add.push(z.x, z.y + .06, z.z, z.r * 2.25, z.r * 2.25, 0, 0, .28, 1.15, .22, .62 * a, 4, 0, .52, 1);
+    FX.add.push(z.x, z.y + .08, z.z, z.r * 1.55, z.r * 1.55, 0, 0, .45, 1.6, .3, .28 * a * (.7 + .3 * Math.sin(G.t * 4 + z.x)), 4, 0, .52, 1);
+    if (rnd() < dt * 14) { const an = rnd() * TAU, q = Math.sqrt(rnd()) * z.r; fxPart(z.x + Math.cos(an) * q, z.y + .12, z.z + Math.sin(an) * q, 0, rr(.25, .85), 0, rr(.5, 1.1), .05, .55, 2.1, .35, { drag: 1, rise: .2 }); }
+    z.tick -= dt; if (z.tick > 0) continue; z.tick = .5;
     for (const m of G.mons) {
       if (m.dead || m.fly || m.hp <= 0 || !m.vis) continue;
       const r2 = z.r + m.rad; if (dist2(m.x, m.z, z.x, z.z) > r2 * r2) continue;
-      applyPoison(m, d.dmg[l], d.stacks[l], d.poisonT, z.tower);
+      applyPoison(m, dps, cap, pt, z.tower);
     }
   }
 }
@@ -618,6 +636,11 @@ function applyPoison(m, dps, cap, T, tower) {
   if (m.dead || m.hp <= 0 || m.def.poisonImm) return;
   const n = m.poisonT > 0 ? m.poisonN : 0;
   m.poisonN = Math.min(Math.max(cap, n), n + 1); m.poisonD = Math.max(m.poisonT > 0 ? m.poisonD : 0, dps); m.poisonT = T; m.poisonBy = tower;
+}
+function applyFrostCurse(m, slow, T, tower) {
+  if (m.dead || m.hp <= 0) return;
+  slowMonster(m, slow, T);
+  m.chill = Math.max(m.chill || 0, T); m.chillBy = tower;
 }
 function applyBurn(m, dps, T, tower) {
   if (m.dead || m.hp <= 0 || m.def.burnImm) return;
@@ -664,7 +687,7 @@ function towerStat(k, l) {
   if (k === 'guard') return d.n[l] + ' 名步兵 · ' + d.hp[l] + ' 生命';
   if (k === 'crypt') return '复活率 ' + Math.round(d.chance[l] * 100) + '% · 上限 ' + d.cap[l];
   if (k === 'shrine') return '攻速 +' + Math.round(d.haste[l] * 100) + '% · 射程 +' + Math.round(d.rangeUp[l] * 100) + '%';
-  if (k === 'frost') return '减速 ' + Math.round(d.slow[l] * 100) + '% · 冰冻率 ' + Math.round(d.chance[l] * 100) + '%';
-  if (k === 'alch') return '毒伤 ' + d.dmg[l] + '/秒 · 最多 ' + d.stacks[l] + ' 层';
+  if (k === 'frost') return '诅咒减速 ' + Math.round(d.slow[l] * 100) + '% · 冰冻 ' + Math.round(d.chance[l] * 100) + '%/2秒';
+  if (k === 'alch') return '毒池 ' + d.dmg[l] + '/秒 · 0.5秒叠层 · 上限 ' + d.stacks[l];
   return '射程 ' + d.range[l].toFixed(1) + ' · 伤害 ' + d.dmg[l];
 }
