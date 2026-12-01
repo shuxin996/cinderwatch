@@ -5,8 +5,8 @@ Object.assign(G, {
 });
 
 const WPL = 8, ELITE_K = 4, WAVE_GAP = 15, PREP_T = 25;
-const WAVE_HP = 1.04;
-function waveHp(k, level) { return Math.pow(WAVE_HP, level * WPL + k - 1); }
+const WAVE_HP = 1.07;
+function waveHp(k, level) { return Math.pow(WAVE_HP, level * WPL + k - 1) * (1 + .03 * Math.max(0, k - 3)); }
 function waveNumber() { return G.level * WPL + (G.phase === 'rise' ? 1 : Math.max(1, G.k)); }
 const ROSTER = {
   skel: [4, 3, 6, .5, 1, 5], rat: [1.7, 5, 9, .2, 2, 3], bat: [4.2, 3, 5, .35, 2, 1.3], ghoul: [5.5, 2, 4, .4, 2, 2],
@@ -31,8 +31,8 @@ function buildWave(k, level) {
   const hpMul = waveHp(k, level) * (.85 + .15 * G.press);
   const menu = waveMenu(k, level), tot = menu.reduce((a, b) => a + b[1], 0);
   let t = .6;
-  if (boss) q.push({ t: 2.2, type: bossType(), hpMul: (1 + .4 * level) * Math.pow(G.press, .4) });
-  if (k === ELITE_K) { const hv = menu.filter(e => ROSTER[e[0]][0] >= 9 && ROSTER[e[0]][0] < 30 && !MON[e[0]].fly); if (hv.length) for (let i = 0; i < 2 + level; i++) { q.push({ t: 2 + i * 2.6, type: hv[Math.floor(rnd() * hv.length)][0], hpMul: hpMul * 1.7, elite: true }); budget -= 14; } }
+  if (boss) q.push({ t: 2.2, type: bossType(), hpMul: waveHp(WPL, level) * (.9 + .1 * Math.pow(G.press, .5)) });
+  if (k === ELITE_K) { const hv = menu.filter(e => ROSTER[e[0]][0] >= 9 && ROSTER[e[0]][0] < 30 && !MON[e[0]].fly); if (hv.length) for (let i = 0; i < 2 + level; i++) { q.push({ t: 2 + i * 2.6, type: hv[Math.floor(rnd() * hv.length)][0], hpMul: hpMul * 1.55, elite: true }); budget -= 14; } }
   while (budget > 0) {
     let r = rnd() * tot, type = 'skel'; for (const [ty, w] of menu) { r -= w; if (r <= 0) { type = ty; break; } }
     let R = ROSTER[type];
@@ -67,7 +67,7 @@ function endWave() {
   if (l === 0) G.press *= 1.17; else if (l >= 6) G.press *= .8; else if (l >= 3) G.press *= .9;
   if (G.lives <= 6) G.press *= .9;
   G.press = clamp(G.press, .6, 2.2);
-  G.gold += 20 + 6 * G.k + 10 * G.level + (G.affix ? 15 + 5 * G.level : 0);
+  G.gold += Math.round((20 + 6 * G.k + (G.affix ? 15 : 0)) * G.bountyMul);
 }
 function updateWaves(dt) {
   if (G.phase !== 'play') return;
@@ -148,7 +148,7 @@ function aiThink(dt) {
   for (const t of towers) {
     if (t.state !== 'active' || t.lvl >= MAX_LVL) continue;
     const c = t.def.cost[t.lvl + 1], use = sat(t.recent / 60);
-    let sc = (.5 + use * .9 + (t.lvl === 0 ? .12 : 0)) * (N >= 4 ? 1.25 : .7) * (empty.length === 0 ? 1.6 : 1) * (110 / c);
+    let sc = (.5 + use * .9 + (t.lvl === 0 ? .12 : 0)) * (N >= 6 ? 1.55 : N >= 4 ? 1.25 : .7) * (empty.length === 0 ? 1.8 : 1) * Math.pow(110 / c, .65);
     if (t.kind === 'archer') sc *= 1 + air * .06; if (t.kind === 'spire') sc *= 1 + armor * .05;
     opts.push({ sc, cost: c, act: 'up', t });
   }
@@ -157,7 +157,8 @@ function aiThink(dt) {
   let pick = opts[0];
   if (pick.cost > G.gold) {
     AI.wait += .5;
-    const aff = opts.find(o => o.cost <= G.gold && o.sc > pick.sc * (AI.wait > 9 ? .45 : .8));
+    const waitCap = pick.cost > 400 ? 22 : 9;
+    const aff = opts.find(o => o.cost <= G.gold && o.sc > pick.sc * (AI.wait > waitCap ? .45 : .8));
     if (!aff) return; pick = aff;
   }
   AI.wait = 0;
@@ -207,7 +208,7 @@ function activateBoard(B, lit) {
 }
 function beginBattle(first) {
   const B = G.B;
-  G.lives = G.maxLives; G.gold = 300 + 80 * G.level; G.bountyMul = 1 + .18 * G.level; G.dmgMul = 1.55 + .2 * G.level; G.press = lerp(G.press, 1, .5); UI.goldShown = G.gold; G.k = 0; G.leaks = 0; G.leakTypes = {}; G.spawning = false; G.bossWave = false; G.nextIn = G.nextMax = PREP_T; G.queue = []; G.nextQueue = null; AI.think = .15; AI.wait = 0;
+  G.lives = G.maxLives; G.gold = Math.round(300 * Math.pow(1.52, G.level)); G.bountyMul = Math.pow(1.34, G.level); G.dmgMul = 1.55 + .22 * G.level; G.press = lerp(G.press, 1, .5); UI.goldShown = G.gold; G.k = 0; G.leaks = 0; G.leakTypes = {}; G.spawning = false; G.bossWave = false; G.nextIn = G.nextMax = PREP_T; G.queue = []; G.nextQueue = null; AI.think = .15; AI.wait = 0;
   const n = 4 + Math.min(3, G.level);
   for (let i = 0; i < n; i++) spawnMonster(i === n - 1 && G.level > 0 ? 'knight' : 'skel', { s: B.cave.s + 2.2 + i * 1.15, lat: rr(-.7, .7), hpMul: waveHp(1, G.level) });
   G.nextQueue = buildWave(1, G.level);
